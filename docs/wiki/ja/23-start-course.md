@@ -4,6 +4,14 @@
 
 ほかのプログラミング言語を知っている必要はない。このコースでは、活動時間の小さな集計プログラムを少しずつ作る。出力例は作者の Xtal 1.1.0.0（SVN r483）で確認しており、練習には実行できる解答がある。初めてなら順に進もう。リファレンスは詳しく知りたいときに引くためのもので、先に読む必要はない。
 
+## どの環境で進めるか
+
+**Linux：** Linux の端末で先に進もう。この手順は Linux x86-64 の Debian 13 と GCC で確認した。
+
+**Windows：** Windows 11 または対象バージョンの Windows 10 では、[Microsoft の WSL インストール手順](https://learn.microsoft.com/en-us/windows/wsl/install)に従う。WSL（Windows Subsystem for Linux）を使うと、Windows の中で Linux 環境を動かせる。設定と必要な再起動が済んだら、スタートメニューから Ubuntu などインストールした Linux ディストリビューションを開く。初回にユーザー登録を求められたら、その画面で設定を終える。このコースの Linux コマンドは、PowerShell やコマンドプロンプトではなく、その Linux 端末で実行する。
+
+**macOS：** Linux が動く別のマシンか、Linux の仮想マシン（VM）を使い、Linux 内でコマンドを実行する。本書が記録したのは Linux x86-64 での実行結果であり、Windows でのネイティブ実行、WSL、macOS でのネイティブ実行、macOS 上の VM では検証していない。
+
 ## 入力の前に：エディタ、端末、作業ディレクトリ
 
 **テキストエディタ**は入力した文字を保存する。文書作成ソフトの形式ではなく、プレーンテキストを使う。**端末**は入力や貼り付けをしたコマンドを実行する。スクリプトは `hello.xtal` などの名前で保存し、エディタが勝手に `.txt` を足していないか確認する。**作業ディレクトリ**は相対パスの起点になるフォルダである。Linux では `pwd` で現在の場所を表示し、`ls` でファイルを一覧できる。`cd xtal-r483` はフォルダを移るコマンドで、スクリプトには書かない。
@@ -16,7 +24,7 @@
 for tool in git make g++ ar ranlib strip; do command -v "$tool" || printf 'missing: %s\n' "$tool"; done
 ```
 
-**Debian 13** で道具が不足していれば、下の例で前提を揃えられる。`sudo` を使える管理権限が必要で、既に揃っているなら実行しない。他の Linux では、そのディストリビューションのパッケージ名を使う。Debian の [build-essential](https://packages.debian.org/trixie/build-essential) はコンパイラとビルドに必要なもの、[binutils](https://packages.debian.org/trixie/binutils) はバイナリ用のツールを提供する。任意の検証も実行するなら、同じパッケージ管理ツールで `python3` を入れる。これはパッケージの案内であり、別の環境にインストールして試したという意味ではない。
+**Debian 13** または **Ubuntu 24.04** で道具が不足していれば、以下のコマンドでインストールできる。`sudo` を使える管理権限が必要で、既に揃っているなら実行しない。他の Linux では、そのディストリビューションのパッケージ名を使う。Debian の [build-essential](https://packages.debian.org/trixie/build-essential) はコンパイラとビルドに必要なもの、[binutils](https://packages.debian.org/trixie/binutils) はバイナリ用のツールを提供する。任意の検証も実行するなら、同じパッケージ管理ツールで `python3` を入れる。これはパッケージの案内であり、別の環境にインストールして試したという意味ではない。
 
 ```sh
 sudo apt update

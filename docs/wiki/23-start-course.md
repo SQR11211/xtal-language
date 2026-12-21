@@ -4,6 +4,14 @@
 
 You do not need to know another programming language. These lessons build a small activity tracker one piece at a time. Every listed output comes from the original author's Xtal 1.1.0.0 (SVN r483); the exercises have runnable answers. Go in order if you are new. The reference chapters are for looking up details, not prerequisites.
 
+## Choose where to run the course
+
+**Linux:** Continue in your Linux terminal. These steps were tested on Debian 13 on Linux x86-64 with GCC.
+
+**Windows:** On Windows 11 or a compatible Windows 10 build, follow [Microsoft’s WSL installation guide](https://learn.microsoft.com/en-us/windows/wsl/install). WSL (Windows Subsystem for Linux) lets you run a Linux environment inside Windows. After setup and any restart, open your Linux distribution (for example, Ubuntu) from the Start menu and finish creating its Linux user if prompted. Run the course’s Linux commands in that terminal, not in PowerShell or Command Prompt.
+
+**macOS:** Use a Linux machine or a Linux virtual machine (VM) and run the commands inside Linux. The documented test run was on Linux x86-64; native Windows, WSL, native macOS and macOS-hosted VMs were not tested for this guide.
+
 ## Before you type: editor, terminal, working directory
 
 A **text editor** saves the words you write. Use plain text, not a word processor document. The **terminal** runs commands you type or paste into it. Save a script with a filename such as `hello.xtal`; if your editor silently adds `.txt`, the filename is different. Your **working directory** is the folder that relative filenames start from. On Linux, `pwd` prints the current folder and `ls` lists the visible files. A command such as `cd xtal-r483` changes that folder; do not put shell commands inside the script.
@@ -16,7 +24,7 @@ Open a terminal. This command checks each tool and prints its location if found,
 for tool in git make g++ ar ranlib strip; do command -v "$tool" || printf 'missing: %s\n' "$tool"; done
 ```
 
-If your system is **Debian 13** and a tool is missing, the example below installs the prerequisites. The commands require administrator permission (`sudo`); skip them if your tools are already present. Other Linux distributions use their own package names. Debian's [build-essential](https://packages.debian.org/trixie/build-essential) supplies the compiler and build dependencies, while [binutils](https://packages.debian.org/trixie/binutils) provides the binary tools. If you also want the optional checker, install `python3` with the same package manager. This is package guidance, not a different environment we installed and tested.
+On **Debian 13** or **Ubuntu 24.04**, use the commands below if a tool is missing. The commands require administrator permission (`sudo`); skip them if your tools are already present. Other Linux distributions use their own package names. Debian's [build-essential](https://packages.debian.org/trixie/build-essential) supplies the compiler and build dependencies, while [binutils](https://packages.debian.org/trixie/binutils) provides the binary tools. If you also want the optional checker, install `python3` with the same package manager. This is package guidance, not a different environment we installed and tested.
 
 ```sh
 sudo apt update

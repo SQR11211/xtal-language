@@ -4,14 +4,15 @@
 
 This book teaches the original Xtal, a scripting language created by Tatsunori Ishibashi. You can start without knowing Xtal, C++, or how interpreters work. Xtal is implemented in C++ and is designed to run inside another application, called a *host*. A script uses values such as numbers, strings and arrays; their types do not have to be written on every variable declaration. English is the main edition; Japanese and Traditional Chinese teach the same material. This is not a guide to a game's scripts or a particular fork.
 
-## Which version?
-
-This guide uses **Google Code SVN r483** (2013-11-14 UTC), the latest original trunk snapshot we could verify. Its rebuilt command-line tool reports **xtal 1.1.0.0**. The source pin is `e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3`; 192 of the mirror’s 200 tracked files match the archived trunk byte for byte at the same paths. The provenance record explains the other paths. A source snapshot does not identify a game's Xtal version or rule out later work that was never archived.
-
 ## Your first run and where to go next
+
 - **New to programming?** Start with the [seven-lesson course](23-start-course.md). It explains how to save and run the first script, then takes you through decisions, repetition, functions, containers, objects, Fibers and a finished project. Each lesson has a checked exercise and answer. Lesson 1 includes the Linux setup from an empty folder. Use the [full build and test guide](14-verification.md) for reproducing the reference, not as a prerequisite.
 - **When you want to embed Xtal or implement a runner**, begin by observing an example, then follow how values are adjusted (05), how a method is chosen (06 and 22), what can suspend (08), how files load (09), how calls cross into C++ (11), and how compiled instructions run (12 and 17). Reproduce the example with chapter 14 before changing an implementation.
 - **To check a claim,** find its coverage in chapter 15, look up the type or contract in 21 or 22, and try a relevant counterexample from 19. A *probe* is a small runnable check with a stated result. Use its pinned sources to see why the result matters. Chapter 16 tells you how names are registered. Registration, or a script parsing without error, is not evidence that two implementations behave the same.
+
+## Which version?
+
+This guide uses **Google Code SVN r483** (2013-11-14 UTC), the latest original trunk snapshot we could verify. Its rebuilt command-line tool reports **xtal 1.1.0.0**. The source pin is `e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3`; 192 of the mirror’s 200 tracked files match the archived trunk byte for byte at the same paths. The provenance record explains the other paths. A source snapshot does not identify a game's Xtal version or rule out later work that was never archived.
 
 ## What actually ran
 

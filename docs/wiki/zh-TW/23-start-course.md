@@ -4,6 +4,14 @@
 
 不必先會另一種程式語言。這套課程會一步步做出小型活動時間統計工具。文中列出的輸出都用原作者的 Xtal 1.1.0.0（SVN r483）跑過，每題練習都有可執行的解答。第一次寫程式的人建議照順序讀；參考章是遇到問題時查閱用的，不必先讀完。
 
+## 選擇要在哪裡執行
+
+**Linux：** 直接在 Linux 終端機繼續。以下步驟已用 Linux x86-64 的 Debian 13 和 GCC 實測。
+
+**Windows：** 使用 Windows 11 或符合條件的 Windows 10 時，可參考[微軟官方 WSL 安裝指南](https://learn.microsoft.com/en-us/windows/wsl/install)。WSL 是 Windows 的 Linux 子系統，可以在 Windows 裡開一套 Linux 環境。安裝完成並視需要重新啟動後，從開始選單開啟你安裝的 Linux 發行版（例如 Ubuntu）。第一次開啟時若要求建立 Linux 使用者，先完成設定。本課程的 Linux 指令要在該終端機執行，不要貼到 PowerShell 或命令提示字元。
+
+**macOS：** 可使用另外一台 Linux 電腦，或在 Linux 虛擬機器（VM）裡執行這些指令。本書記錄的是 Linux x86-64 實測結果；原生 Windows、WSL、原生 macOS，以及在 macOS 上開的 Linux 虛擬機器，都沒有實測。
+
 ## 開始前：編輯器、終端機、工作目錄
 
 **文字編輯器**把你輸入的內容存成檔案。這裡要存純文字，不是文書處理軟體的文件。**終端機**負責執行你輸入或貼上的指令。腳本可以命名為 `hello.xtal`，注意編輯器有沒有另外加上 `.txt`，那會變成另一個檔名。**工作目錄**是相對檔名的起點。在 Linux，`pwd` 印出你現在在哪個資料夾，`ls` 列出看得到的檔案，`cd xtal-r483` 則換到那個資料夾。這些是終端機指令，不要寫進 Xtal 腳本。
@@ -16,7 +24,7 @@
 for tool in git make g++ ar ranlib strip; do command -v "$tool" || printf 'missing: %s\n' "$tool"; done
 ```
 
-如果你用的是 **Debian 13**，而且缺少工具，可用下面兩行安裝所需套件。這些指令要有 `sudo` 管理權限；工具已齊全就跳過。其他 Linux 發行版請使用各自的套件名稱。Debian 的 [build-essential](https://packages.debian.org/trixie/build-essential) 提供編譯與建置所需套件，[binutils](https://packages.debian.org/trixie/binutils) 提供處理二進位檔的工具。也想跑選用驗證時，再用同一個套件管理工具安裝 `python3`。這是套件安裝提示，不是宣稱我們在另一套環境重新安裝並驗證。
+如果你用的是 **Debian 13** 或 **Ubuntu 24.04**，而且缺少工具，可用下面兩行安裝所需套件。這些指令要有 `sudo` 管理權限；工具已齊全就跳過。其他 Linux 發行版請使用各自的套件名稱。Debian 的 [build-essential](https://packages.debian.org/trixie/build-essential) 提供編譯與建置所需套件，[binutils](https://packages.debian.org/trixie/binutils) 提供處理二進位檔的工具。也想跑選用驗證時，再用同一個套件管理工具安裝 `python3`。這是套件安裝提示，不是宣稱我們在另一套環境重新安裝並驗證。
 
 ```sh
 sudo apt update

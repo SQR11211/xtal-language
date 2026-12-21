@@ -9,6 +9,7 @@ For step-by-step study, start with [23–26](23-start-course.md). For terminolog
 ## Language documentation (doc.cpp)
 
 |Original section|Where to learn in this Wiki|Scope of evidence|
+|---|---|---|
 |[doc/doc.cpp:1–114](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L1-L114) Introduction and feature list|[01](01-orientation.md), [11](11-native.md), [12](12-vm.md), [15](15-coverage.md), [23](23-start-course.md)|Run: CLI and specific host examples. Source: VM layers. Unverified: arbitrary multi-VM, configuration and hosting claims.|
 |[doc/doc.cpp:115–197](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L115-L197) First script and compact syntax samples|[23](23-start-course.md) → [24](24-course-values-and-loops.md) → [25](25-course-functions-and-objects.md)|Run: save/build/run guide, values, array edit, condition, loop, function, lambda and independent objects.|
 |[doc/doc.cpp:200–398](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L200-L398) Lexing, scope and special names|[02](02-lexical.md), [03](03-state-control.md), [27](27-language-laboratory.md)|Run: UTF-8 name, top-level filelocal/this, callee recursion. Source: keyword table and scanner. Unverified: every character encoding or every reserved spelling’s use.|
@@ -23,6 +24,7 @@ For step-by-step study, start with [23–26](23-start-course.md). For terminolog
 ## Embedding documentation (usedoc.cpp)
 
 |Original section|Where to learn in this Wiki|Scope of evidence|
+|---|---|---|
 |[doc/usedoc.cpp:19–126](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L19-L126) Setup, load and errors|[11](11-native.md), [29](29-native-value-boundary.md), [30](30-native-bindings-and-code.md)|Run: the Linux setup, file execution and two error phases. Source: service defaults and cleanup. Unverified: original Windows example.|
 |[doc/usedoc.cpp:128–225](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L128-L225) In-memory compile, AnyPtr, casts, managed construction|[29](29-native-value-boundary.md), [30](30-native-bindings-and-code.md)|Run: successful/failed compile, integer/float/string round trip, checked cast miss, built-in and custom xnew. Source: ownership boundaries. Unverified: arbitrary deleter or GC stress.|
 |[doc/usedoc.cpp:227–297](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L227-L297) Calls, sends, iteration, member/index access|[29](29-native-value-boundary.md)|Run: positional/named call, send/send2, missing member, Xfor/Xfor2 and index contracts. Source: direct native Array access precondition. Do not use invalid direct indices.|

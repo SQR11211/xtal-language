@@ -2,7 +2,9 @@
 
 [English](../01-orientation.md) · [日本語](../ja/01-orientation.md) · **繁體中文**
 
-Xtal 是 Tatsunori Ishibashi 的腳本語言，不是 Crystal。它的直譯器以 C++ 實作，也可以放進宿主應用程式；不過，要跑這本書的例子，不必準備宿主或懂日文。先動手跑下方的程式，再讀到類別與迭代。如果你是來比較直譯器，從第 5 章的多值回傳開始，再看 Fiber、負責執行編譯後指令的虛擬機器（VM），以及驗證方法。遊戲專用的宿主 API 或移植版，並不是 Xtal 本身的規格。
+**從未寫過程式？** 從[入門課程第一課](23-start-course.md)開始。它會帶你準備環境、儲存純文字檔、執行程式並看懂輸出。不必先讀完這個參考章。
+
+Xtal 是 Tatsunori Ishibashi 的腳本語言，不是 Crystal。它的直譯器以 C++ 實作，也可以放進宿主應用程式；不過，要跑這本書的例子，不必準備宿主或懂日文。如果已準備好直譯器，可以先跑下面的短例子，再讀到類別與迭代。如果你是來比較直譯器，從第 5 章的多值回傳開始，再看 Fiber、負責執行編譯後指令的虛擬機器（VM），以及驗證方法。遊戲專用的宿主 API 或移植版，並不是 Xtal 本身的規格。
 
 ### 「最新版」指哪一版？
 Google Code 目前可查到最新的主幹是 r483（2013-11-14），對應的鏡像原始碼固定在 `e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3`。SVN 版次告訴你用的是哪批檔案；版本則有兩項獨立佐證：原始碼的四個常數是 1、1、0、0，重建的命令列工具也印出 `xtal 1.1.0.0`。匯入 Git 的日期不等於作者發行日期。凡是舊版 0.9.x 的行為，會另外標註。 [README.md:1–16](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/README.md#L1-L16) · [src/xtal/xtal_utility.h:15–21](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_utility.h#L15-L21) · [Google Code 原始專案](https://code.google.com/archive/p/xtal-language/)
@@ -14,7 +16,7 @@ Google Code 目前可查到最新的主幹是 r483（2013-11-14），對應的�
 - **未驗證：** 缺少所需的環境，或還沒取得足夠證據。也值得跑跑反例：即使一條規則看來合理，只要有一個相反的結果，就得回頭檢查。
 
 ### 最短工作迴圈
-先依[第 14 章](14-verification.md)建置命令列直譯器。在取出的專案目錄中，把 `println("Hello, Xtal");` 存成 `hello.xtal`，接著在同個目錄執行 `bin/xtal.exe hello.xtal`。預期會看到一整行 `Hello, Xtal`。Linux 版建置出來也叫 `xtal.exe`，不必裝 Wine。`println` 是內建函式，而簡寫 `"text".p` 是對字串呼叫方法，最後傳回原字串。排查問題時，請分開記下標準輸出、標準錯誤與結束碼。程式沒有閃退不代表成功，本書也不附舊版執行檔。
+還沒準備好直譯器，就先照[第一課](23-start-course.md)操作。要完整重現建置與測試時，再看[第 14 章](14-verification.md)。在取出的專案目錄中，把 `println("Hello, Xtal");` 存成 `hello.xtal`，接著在同個目錄執行 `bin/xtal.exe hello.xtal`。預期會看到一整行 `Hello, Xtal`。Linux 版建置出來也叫 `xtal.exe`，不必裝 Wine。`println` 是內建函式，而簡寫 `"text".p` 是對字串呼叫方法，最後傳回原字串。排查問題時，請分開記下標準輸出、標準錯誤與結束碼。程式沒有閃退不代表成功，本書也不附舊版執行檔。
 
 ```xtal
 notes: [2, 5, 8];

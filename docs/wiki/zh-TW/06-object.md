@@ -19,9 +19,9 @@ println(m.twice); println(m.n);
 
 |寫法|意思|
 |---|---|
-|`+`／public、`#`／protected、`-`／private|parser 的三組等價可見性標記。類內自行定義的 scope 和執行時方法查找都會影響結果。|
+|`+`／public、`#`／protected、`-`／private|剖析器認得這三組等價的可見性標記。類別內名稱的作用域，以及執行時如何查找方法，都會影響結果。|
 |`class B(A){v{return 2;}}`|`B` 繼承 `A`，同時提供自己的 `v`。探針 26 得到 `2`，確認 `B() is A` 成立，也確認 `B::v` 和 `A::v` 不是同一個成員。|
-|`initialize`|建構時供初始化的特別方法；作者的顯式子類初始化範例使用 `A::initialize(x)`。有多基底時不要擅用另一語言的 MRO。|
+|`initialize`|建構時供初始化的特別方法；作者的範例在子類別中以 `A::initialize(x)` 明確呼叫基底類別的初始化方法。若有多個基底類別，不能把其他語言的方法解析順序套用到 Xtal。|
 |`Class::name: value`|定義／擴充成員；這不等於任何已有成員都能任意覆寫。普通 Class、Global、overwrite 等入口不同。|
 |`singleton{…}`|作者測試中物件的 class 正是自己；可以定義 `op_call`。不限於單純命名空間。|
 來源：[src/xtal/xtal_parser.cpp:1794–1845](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_parser.cpp#L1794-L1845) · [test/test_class.xtal:3–117](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/test/test_class.xtal#L3-L117) · [src/xtal/xtal_lib.cpp](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_lib.cpp)

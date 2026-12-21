@@ -9,6 +9,7 @@
 ## 語言文件（doc.cpp）
 
 |原手冊範圍|在這份 Wiki 哪裡學|證據範圍|
+|---|---|---|
 |[doc/doc.cpp:1–114](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L1-L114) 介紹與特色|[01](01-orientation.md)、[11](11-native.md)、[12](12-vm.md)、[15](15-coverage.md)、[23](23-start-course.md)|已實跑 CLI 與特定宿主；有原始碼佐證 VM 各層。未驗證任意多 VM、配置或宿主。|
 |[doc/doc.cpp:115–197](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L115-L197) 第一支腳本與基本語法速覽|[23](23-start-course.md) → [24](24-course-values-and-loops.md) → [25](25-course-functions-and-objects.md)|練習儲存、建置、執行、值、陣列修改、條件、迴圈、函式、Lambda 與獨立物件。|
 |[doc/doc.cpp:200–398](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L200-L398) 詞元、作用域與特殊名稱|[02](02-lexical.md)、[03](03-state-control.md)、[27](27-language-laboratory.md)|已實跑 UTF-8 名稱、最上層 filelocal／this、callee 遞迴。保留字表與掃描器由原始碼佐證。未驗證所有編碼及保留字用法。|
@@ -23,6 +24,7 @@
 ## 嵌入文件（usedoc.cpp）
 
 |原手冊範圍|在這份 Wiki 哪裡學|證據範圍|
+|---|---|---|
 |[doc/usedoc.cpp:19–126](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L19-L126) 初始化、載入、錯誤|[11](11-native.md)、[29](29-native-value-boundary.md)、[30](30-native-bindings-and-code.md)|實跑 Linux 初始化、檔案執行與兩種錯誤階段。服務預設值及收尾有原始碼佐證；原 Windows 範例未驗證。|
 |[doc/usedoc.cpp:128–225](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L128-L225) 記憶體中編譯、AnyPtr、轉型、受管理配置|[29](29-native-value-boundary.md)、[30](30-native-bindings-and-code.md)|實跑成功與失敗編譯、整數／浮點／字串、檢查轉型不符、內建及自訂型別 xnew。擁有權界線有原始碼佐證；未驗證任意釋放器或 GC 壓力。|
 |[doc/usedoc.cpp:227–297](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L227-L297) 呼叫、寄送、迭代及成員與索引|[29](29-native-value-boundary.md)|實跑位置與具名呼叫、send／send2、缺少成員、Xfor／Xfor2 和索引行為。C++ Array 直接存取的前提由原始碼佐證，不送入無效索引。|

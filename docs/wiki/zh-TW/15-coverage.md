@@ -6,7 +6,7 @@
 
 |範圍|涵蓋問題|已實跑或有原始碼佐證|未驗證|
 |---|---|---|---|
-|詞法、優先序、字面值|識別字、註解、數字、格式、空白衝突、型別真假|探針 04、探針 14、探針 16、探針 19、探針 35；parser 和 ID 表|所有編碼／Unicode 邊界均已正反測|
+|詞法、優先序、字面值|識別字、註解、數字、格式、空白衝突、型別真假|探針 04、探針 14、探針 16、探針 19、探針 35；剖析器和 ID 表|所有編碼／Unicode 邊界均已正反測|
 |名稱、作用域、函式|冒號定義、指派、遮蔽、閉包、命名與展開|探針 03、探針 05、探針 21、探針 22、探針 32、探針 34、探針 36；test_fun/test_var_scope|所有動態 eval 寫局部正確（尚有紅項）|
 |多值與參數調整|多對少、少對多、尾值展開、不是 Array|探針 01、探針 02、探針 27、探針 32；VM adjust_values3|0.9.x 和 r483 可以按同型別移植|
 |類別、屬性、存取權、雙鍵|getter/setter、方法／成員、繼承、次鍵|探針 07、探針 17、探針 25、探針 26、探針 37；test_class、test_reload|所有多重繼承衝突序、所有熱替換都已測|
@@ -17,7 +17,7 @@
 |字串、Text、XPEG、數學|字串格式、串接、XPEG 規則與匹配、註冊位置|探針 14、探針 23；test_string/test_xpeg；math 綁定索引|所有 XPEG capture 組合、所有 math 邊界都已測|
 |I/O 與序列化|記憶體流、位元序、圖共享之實際一例|探針 24、探針 30、探針 31；test_serialize|所有宿主 FileStream、任意版本 bytecode 相容|
 |C++ 宿主與 ABI|一個實際型別雙向呼叫、釋放與錯誤流程|native/wiki_meter.cpp + interop.xtal 實跑；usedoc|任意寄主物件都可自動註冊、每個平台 ABI 同樣|
-|VM、GC、bytecode|來源模組、指令定義、scope/return/yield、物件管理位置|指令索引與操作來源；部分行為探針|每條 opcode 逐指令 differential 測試、任意記憶體壓力驗證|
+|VM、GC、bytecode|來源模組、指令定義、作用域、`return` 與 `yield`、物件管理位置|指令索引與操作來源；部分行為探針|每條 opcode 逐指令 differential 測試、任意記憶體壓力驗證|
 |引擎組態、Thread、Qt、REPL|預設執行檔、Thread 條件編譯、除錯器與 ix 工具角色|預設 CLI 與原作者 runner；探針 28；Qt/ix 為來源|Thread-enabled、Qt4 GUI、Windows VC9 或 Android 實跑|
 |較舊版本／應用自加名稱|舊版 MultiValue 與 r483 Values 用原碼可區分|版本固定，不以檔名猜|任何商業宿主與作者的 r483 完全等同|
 

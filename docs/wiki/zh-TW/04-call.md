@@ -8,7 +8,7 @@
 |`x: f;`|替函式加一個新名稱，但不執行它。要呼叫不依附於物件、也不需要引數的函式，寫 `f()`。|
 |`o.m`|對 `o` 送出一個不帶引數的呼叫。就算寫起來只像是在讀屬性，方法內部仍可能改變狀態。|
 |`o::m`|取成員本身，和上列傳送訊息不同；若值可呼叫可接 `(...)`。|
-|`f: fun(x) x+1;`|表達式形式自動回傳結果；主體若用大括號則用明確 return 表示要回傳的值。|
+|`f: fun(x) x+1;`|表示式形式自動回傳結果；主體若用大括號則用明確 return 表示要回傳的值。|
 |`o.?m()`|方法不存在時會得到 `undefined`（探針 25）。但如果方法存在、執行時丟出例外，這個寫法不會把錯誤吞掉。|
 來源：[doc/doc.cpp:546–596](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L546-L596) · [doc/doc.cpp:1692–1771](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L1692-L1771)
 

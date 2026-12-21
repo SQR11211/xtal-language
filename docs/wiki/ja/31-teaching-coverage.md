@@ -9,6 +9,7 @@
 ## 言語文書（doc.cpp）
 
 |作者の区分|この Wiki で学べる場所|確認できた範囲|
+|---|---|---|
 |[doc/doc.cpp:1–114](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L1-L114) 概要と特徴|[01](01-orientation.md)、[11](11-native.md)、[12](12-vm.md)、[15](15-coverage.md)、[23](23-start-course.md)|CLI と特定のホスト例を実行。VM の層はソースで確認。任意の複数 VM、構成、ホストは未検証。|
 |[doc/doc.cpp:115–197](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L115-L197) 初めてのスクリプトから短い構文例まで|[23](23-start-course.md) → [24](24-course-values-and-loops.md) → [25](25-course-functions-and-objects.md)|保存・ビルド・実行、値、配列編集、条件、ループ、関数、ラムダ、独立したオブジェクトを実習。|
 |[doc/doc.cpp:200–398](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L200-L398) 字句、スコープ、特別な名前|[02](02-lexical.md)、[03](03-state-control.md)、[27](27-language-laboratory.md)|UTF-8 の名前、最上位の filelocal/this、callee の再帰を実行。予約語表と字句解析器はソース。全エンコーディングや予約語ごとの構文は未検証。|
@@ -23,6 +24,7 @@
 ## 組み込み文書（usedoc.cpp）
 
 |作者の区分|この Wiki で学べる場所|確認できた範囲|
+|---|---|---|
 |[doc/usedoc.cpp:19–126](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L19-L126) 初期化、ロード、例外|[11](11-native.md)、[29](29-native-value-boundary.md)、[30](30-native-bindings-and-code.md)|Linux の初期化、ファイル実行、二種類の失敗段階を実行。サービスの既定値と終了処理はソース。元の Windows 例は未検証。|
 |[doc/usedoc.cpp:128–225](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L128-L225) メモリ上のコンパイル、AnyPtr、キャスト、管理下の生成|[29](29-native-value-boundary.md)、[30](30-native-bindings-and-code.md)|コンパイルの成功/失敗、整数・浮動小数点・文字列、型検査の失敗、組み込み型・独自型の xnew を実行。所有の境界はソース。任意の解放処理や GC 負荷は未検証。|
 |[doc/usedoc.cpp:227–297](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L227-L297) 呼び出し、送信、反復、メンバーと添字|[29](29-native-value-boundary.md)|位置・名前付き呼び出し、send/send2、欠けたメンバー、Xfor/Xfor2、添字を実行。C++ の Array 直接アクセスの前提はソース。無効な添字は渡さない。|
