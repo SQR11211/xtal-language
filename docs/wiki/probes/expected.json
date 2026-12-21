@@ -1,0 +1,51 @@
+{
+  "01-values": "5\ntrue\n3\n8\n21",
+  "02-short": "true\nfalse\n4\n2",
+  "03-scope": "9\n7\n8\n8",
+  "04-truth": "1\n1\n2\n2\n2",
+  "05-kwargs": "128\n143",
+  "06-types": "true\ntrue\ntrue\nfalse",
+  "07-members": "12\n6",
+  "08-iterator": "6:12\n6",
+  "09-fiber": "5\n14\ntrue\nfalse",
+  "10-finally": "FC",
+  "11-ranges": "1,2,3\n1,2\n2",
+  "12-nobreak": "empty\nnormal",
+  "13-map": "8\n13\ntrue",
+  "14-text": "26\n2:abc\nabc",
+  "15-once": "true\n9",
+  "16-space": {
+    "error": "XCE1028",
+    "output": ""
+  },
+  "17-route": {
+    "error": "XRE1021",
+    "output": "2\ntrue"
+  },
+  "18-switch": "hit\nmiss",
+  "19-shift": "4\n16\n2\nfalse",
+  "20-module": "31",
+  "21-arguments": "8\n9",
+  "22-defaults": "4\n7",
+  "23-xpeg": "1\n0",
+  "24-stream": "23",
+  "25-optional": "true",
+  "26-member-missing": "2\ntrue\nfalse",
+  "27-nested-tail": "3\n5\ntrue\n7\n11",
+  "28-absent-thread": {
+    "error": "XRE1021",
+    "output": ""
+  },
+  "29-read-module": "true\n34",
+  "30-endian": "18\n52",
+  "31-serializer": "true\n8",
+  "32-lambda": "11\ntrue",
+  "33-indexerror": {
+    "error": "XRE1020",
+    "output": ""
+  },
+  "34-fun-this": "11",
+  "35-shortcircuit": "0\nfalse\n0",
+  "36-varargs": "9\n4",
+  "37-case-key": "8\n13"
+}

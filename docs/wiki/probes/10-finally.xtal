@@ -1,0 +1,1 @@
+s:""; try{try{throw "x";} finally{s~="F";}}catch(e){s~="C";}println(s);

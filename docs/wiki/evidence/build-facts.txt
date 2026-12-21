@@ -1,0 +1,9 @@
+source_commit=e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3
+source_unchanged_tracked_tree=yes
+platform=Linux x86_64
+compiler=g++ (Debian 14.2.0-19) 14.2.0
+recipe=make -C gcc -j4 xtal; make -C gcc ../bin/test.exe
+cli_version=xtal 1.1.0.0
+cli_sha256=8d5764c7c522bf937f1fa00771a95edf0af2670fdd060e2ebb0c8d3936e81c1b
+upstream_runner_sha256=c22b351f2be14a50d145c068eb34b4e024a19f542d2429cf5a08d9be59f58b1d
+local_artifact_hashes_not_reproducible_build_claim=true

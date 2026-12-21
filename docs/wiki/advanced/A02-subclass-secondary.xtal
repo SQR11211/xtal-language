@@ -1,0 +1,1 @@
+class A{} class B(A){} class Router{route#A{ return 13; }} r:Router();println(r.route#B);

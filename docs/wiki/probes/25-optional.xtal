@@ -1,0 +1,1 @@
+class C{} c:C(); println(c.?missing()===undefined);

@@ -1,0 +1,1 @@
+a,b,c: 2,4; println(c===undefined); println(c===null); a,b=b,a; println(a); println(b);

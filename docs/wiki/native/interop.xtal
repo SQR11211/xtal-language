@@ -1,0 +1,1 @@
+m:lib::WikiMeter(40); println(m.add(2)); m.n=9;println(m.n);

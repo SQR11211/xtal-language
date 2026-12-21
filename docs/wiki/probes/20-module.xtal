@@ -1,0 +1,1 @@
+lib::WikiCounter: 31;println(lib::WikiCounter);

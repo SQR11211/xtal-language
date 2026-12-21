@@ -1,0 +1,24 @@
+{
+  "source_commit": "e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3",
+  "languages": [
+    "en",
+    "ja",
+    "zh-TW"
+  ],
+  "pages_each": 23,
+  "markdown_pages": 69,
+  "pinned_link_occurrences": 3969,
+  "distinct_pinned_source_targets": 1297,
+  "relative_link_occurrences": 486,
+  "pinned_line_ranges_checked_against_optional_source": 3756,
+  "exact_opcode_declaration_and_dispatch_targets": 510,
+  "checks": [
+    "same page inventory",
+    "heading depths; table rows; list items; fenced blocks",
+    "code examples ignoring translated comments",
+    "pinned source reference multiset",
+    "relative Markdown links",
+    "optional checkout line ranges and opcode source identifiers"
+  ],
+  "errors": []
+}

@@ -1,0 +1,1 @@
+s:MemoryStream();s.put_u8(23);s.seek(0);println(s.get_u8());

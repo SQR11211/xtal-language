@@ -1,0 +1,7 @@
+Fixture: native/wiki_meter.cpp + native/interop.xtal
+Environment: same GCC flags and static library as CLI
+Exit: 0
+Stderr: (empty)
+Stdout:
+42
+9

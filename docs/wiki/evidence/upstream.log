@@ -1,0 +1,249 @@
+../test/test_xpeg.xtal
+file ../test/test_xpeg.xtal
+	do nov ok
+	do com ok
+	do expr ok
+	do tinyxml ok
+	do mail ok
+	do tee ok
+	do bos_alpha0_eos ok
+	do balance ok
+../test/test_var_scope.xtal
+file ../test/test_var_scope.xtal
+	do test ok
+	do same_name_fun ok
+	do same_name ok
+../test/test_toplevel.xtal
+file ../test/test_toplevel.xtal
+	do func ok
+	do refall ok
+	do ref ok
+../test/test_thread.xtal
+file ../test/test_thread.xtal
+	do test fail
+lib::builtin::UnsupportedError: XRE1021
+	../test/test_thread.xtal:6: in test
+	../test/exec.xtal:66: in run_file
+	do mee fail
+lib::builtin::UnsupportedError: XRE1021
+	../test/test_thread.xtal:28: in mee
+	../test/exec.xtal:66: in run_file
+../test/test_string.xtal
+file ../test/test_string.xtal
+	do simple ok
+	do sub ok
+../test/test_serialize.xtal
+file ../test/test_serialize.xtal
+	do instance ok
+	do values ok
+	do array ok
+../test/test_reload.xtal
+file ../test/test_reload.xtal
+	do testtestReloadTest start
+..init
+class Test2 is rerloaded.
+hoge
+class Test3 is rerloaded.
+foo
+undefined
+foo
+...ReloadTest end
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+class Test1 is rerloaded1.
+ ok
+	do test ok
+	do test_repeat ok
+../test/test_op_assign.xtal
+file ../test/test_op_assign.xtal
+	do array_int_add_assign ok
+	do property_int_add_assign ok
+	do str_cat_assign ok
+	do int_add_assign ok
+../test/test_op.xtal
+file ../test/test_op.xtal
+../test/test_nested_loops.xtal
+file ../test/test_nested_loops.xtal
+	do exec ok
+../test/test_multiple_values.xtal
+file ../test/test_multiple_values.xtal
+	do mv4 ok
+	do mv3 ok
+	do swap ok
+	do mvjust ok
+	do mv5 ok
+	do mv2 ok
+../test/test_map.xtal
+file ../test/test_map.xtal
+	do setkey ok
+	do literal ok
+	do size_zero ok
+	do clone ok
+../test/test_iter.xtal
+file ../test/test_iter.xtal
+	do with_index_find2 ok
+	do tims22 ok
+	do throwe ok
+	do with_index_find ok
+	do each_select_join ok
+	do range_each_collect_join ok
+	do tims2 ok
+	do try_iter ok
+	do times_times ok
+	do block ok
+	do times ok
+../test/test_inc.xtal
+file ../test/test_inc.xtal
+	do float_inc ok
+	do inc_local2 ok
+	do inc_property ok
+	do inc_obj ok
+	do inc_local ok
+	do inc_array ok
+../test/test_if.xtal
+file ../test/test_if.xtal
+	do test_switch ok
+	do test_switch2 ok
+	do test_switch_var ok
+	do test_if_var ok
+	do test2 ok
+	do test1 ok
+	do test3 ok
+../test/test_fun.xtal
+file ../test/test_fun.xtal
+	do named ok
+	do args ok
+	do a_args ok
+	do putargs ok
+../test/test_for.xtal
+file ../test/test_for.xtal
+	do for_label_break ok
+	do for_cat ok
+	do for_label_continue ok
+	do for_continue ok
+	do for_break ok
+../test/test_float.xtal
+file ../test/test_float.xtal
+	do neart ok
+	do ex ok
+	do big ok
+	do neart2 ok
+../test/test_fiber.xtal
+file ../test/test_fiber.xtal
+	do isalive ok
+	do simple ok
+	do yield_expr ok
+	do each_join ok
+	do except0 ok
+	do fib ok
+	do yield_expr_values ok
+	do except ok
+../test/test_fib.xtal
+file ../test/test_fib.xtal
+	do foo ok
+	do fib_zip ok
+	do fib6 ok
+	do bar ok
+../test/test_except.xtal
+file ../test/test_except.xtal
+	do fun_try ok
+	do try_try ok
+	do try_break ok
+	do try_try_try ok
+	do simple ok
+../test/test_eval.xtal
+file ../test/test_eval.xtal
+	do local_instance_var ok
+	do compile_test ok
+	do local_scope_var ok
+	do instance_var ok
+	do nested_loops ok
+	do catch_except ok
+	do class_loop ok
+	do fiber_var ok
+	do nested_loops2 ok
+	do set_local_var fail
+lib::builtin::UnsupportedError: XRE1021
+	<eval>:1: in toplevel
+	../test/test_eval.xtal:141: in set_local_var
+	../test/exec.xtal:66: in run_file
+	do local_var ok
+../test/test_empty.xtal
+file ../test/test_empty.xtal
+../test/test_class.xtal
+file ../test/test_class.xtal
+	do ref ok
+	do refall ok
+	do testeq ok
+	do pri ok
+	do eq ok
+	do add ok
+	do pro ok
+	do call ok
+	do tests ok
+	do def ok
+	do boo ok
+	do check ok
+	do bar ok
+	do def2 ok
+../test/test_calc.xtal
+file ../test/test_calc.xtal
+	do calc2 ok
+	do calc ok
+	do calc5 ok
+	do calc4 ok
+	do calc6 ok
+	do calc3 ok
+../test/test_assign.xtal
+file ../test/test_assign.xtal
+	do local ok
+	do array ok
+	do propety ok
+../test/test_array.xtal
+file ../test/test_array.xtal
+	do except ok
+	do front ok
+	do is_empty ok
+	do set_at ok
+	do push_back ok
+	do named ok
+	do swap ok
+	do clone ok
+	do join ok
+	do swap2 ok
+	do back ok
+	do literal ok
+	do set_at2 ok
+	do swap3 ok
+	do indexerror ok
+	do insert ok
+	do ct ok
+	do at ok
+ok=142, fail=3

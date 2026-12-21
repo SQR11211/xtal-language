@@ -1,0 +1,19 @@
+{
+  "binding_groups": 78,
+  "binding_index_rows": 788,
+  "instruction_rows": 85,
+  "source_test_files": 27,
+  "probe_count": 37,
+  "source_sha": "e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3",
+  "instruction_rows_including_InstMAX": 85,
+  "executable_precision_probes": 7,
+  "total_main_and_precision_probes": 44,
+  "localized_chapters_per_language": 22,
+  "languages": [
+    "en",
+    "ja",
+    "zh-TW"
+  ],
+  "main_expected_diagnostics": 4,
+  "native_fixtures": 1
+}

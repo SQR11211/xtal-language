@@ -1,0 +1,1 @@
+class A{ + _name; } A::op_lt#A: method(v){println(this.name);return true;} A::op_in#A: method(v){println(this.name);return true;} a:A();b:A();a.name="a";b.name="b";println(a>b);println(a<=b);println(a in b);

@@ -1,0 +1,1 @@
+class A{ fault{ throw "inside"; }} a:A(); println(A::?missing===undefined);println(a.?missing()===undefined); try{a.?fault();println("swallowed");}catch(e){println("caught");}

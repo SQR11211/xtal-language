@@ -1,0 +1,1 @@
+f:fun(a,b:4){return b;}println(f(9));println(f(9,7));

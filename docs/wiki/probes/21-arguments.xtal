@@ -1,0 +1,1 @@
+f:fun(x,...rest){return rest[0],rest[1];}a,b:f(1,8,9);println(a);println(b);

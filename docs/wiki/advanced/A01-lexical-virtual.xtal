@@ -1,0 +1,1 @@
+class A{value{ return 11; } fixed{ return value(); } virtual_value{ return this.value(); }} class B(A){value{ return 22; }} b:B();println(b.fixed);println(b.virtual_value);

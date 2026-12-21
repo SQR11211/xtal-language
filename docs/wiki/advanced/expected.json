@@ -1,0 +1,9 @@
+{
+  "A01-lexical-virtual": "11\n22",
+  "A02-subclass-secondary": "13",
+  "A03-optional-errors": "true\ntrue\ncaught",
+  "A04-once-spacing": "11\n12\n13\n13",
+  "A05-range-kind": "true\ntrue\ntrue",
+  "A06-container-effects": "2\n123\n2\n13\n3\n9\n0",
+  "A07-compare-receivers": "b\ntrue\nb\nfalse\na\ntrue"
+}

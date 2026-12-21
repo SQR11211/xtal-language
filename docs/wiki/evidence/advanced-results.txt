@@ -1,0 +1,8 @@
+A01-lexical-virtual: PASS
+A02-subclass-secondary: PASS
+A03-optional-errors: PASS
+A04-once-spacing: PASS
+A05-range-kind: PASS
+A06-container-effects: PASS
+A07-compare-receivers: PASS
+7/7 passed; expected diagnostic cases: 0

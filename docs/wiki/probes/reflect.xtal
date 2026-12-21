@@ -1,0 +1,9 @@
+builtin.members{ |name,key,obj|
+    printf("B\t%s\t%s\t%s\n",name,key,obj is Class);
+    if((obj is Class) && name!="builtin" && name!="global" && name!="lib"){
+        obj.members{ |m,k,v|
+            printf("M\t%s\t%s\t%s\n",name,m,k);
+        }
+    }
+}
+println("END");
