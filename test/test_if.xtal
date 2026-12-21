@@ -1,0 +1,133 @@
+
+{
+	a : 10;
+	b : fun(){
+		return 20;
+	}
+	c : 0;
+
+	if(a < b()){
+		c = 10;
+	}else{
+		assert false;
+	}
+	assert c==10;
+
+	if(a > b()){
+		assert false;
+	}else{
+		c = 55;
+	}
+	assert c==55;
+
+	if(5 <= 20){
+		c = 78;
+	}else{
+		assert false;
+	}
+	assert c==78;
+
+	if(10 >= a){
+		c = 980;
+	}else{
+		assert false;
+	}
+	assert c==980;
+
+	if(11 >= a){
+		c = "true";
+	}else{
+		assert false;
+	}
+	assert c=="true";
+}
+
+
+{
+	a : 10;
+	b : fun(){
+		return 1111111;
+	}
+	c : 0;
+
+	if(a < b()){
+		c = 10;
+	}else{
+		assert false;
+	}
+	assert c==10;
+
+	if(a > b()){
+		assert false;
+	}else{
+		c = 55;
+	}
+	assert c==55;
+
+	if(178 <= 178){
+		c = 78;
+	}else{
+		assert false;
+	}
+	assert c==78;
+
+	if(55 >= a){
+		c = 980;
+	}else{
+		assert false;
+	}
+	assert c==980;
+
+	if(9999 >= a){
+		c = "true";
+	}else{
+		assert false;
+	}
+	assert c=="true";
+}
+
+{
+	temp: 0;
+	A: class{}
+	B: class(A){}
+	
+	if(A() is A){
+		temp = 100;
+	}else{
+		assert false;
+	}
+	assert temp==100;
+	
+	
+	if(B() is A){
+		temp = 200;
+	}else{
+		assert false;
+	}
+	assert temp==200;
+	
+	if(A() !is B){
+		temp = 300;
+	}else{
+		assert false;
+	}
+	assert temp==300;
+	
+	f: fun(a) a;
+	 
+	if(A === f(A)){
+		temp = 400;
+	}else{
+		assert false;
+	}
+	assert temp==400;
+	
+	if(A !== f(B)){
+		temp = 500;
+	}else{
+		assert false;
+	}
+	assert temp==500;
+	
+}
+
