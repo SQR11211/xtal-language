@@ -1,0 +1,7 @@
+class Num{ + _v; initialize(v){ _v=v; }}
+Num::op_add_assign#Int:method(i){ return Num(this.v+i); };
+n:Num(4);
+saved:n;
+n+=3;
+println(n.v);
+println(saved.v);

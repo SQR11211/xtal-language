@@ -1,0 +1,10 @@
+class C{
+    + _v;
+    op_set_at#Int(i,v){ _v=v; return 99; }
+    op_at#Int(i){ return _v; }
+}
+c:C();
+prior:c;
+c[0]=8;
+println(c===prior);
+println(c[0]);

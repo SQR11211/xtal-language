@@ -1,0 +1,3 @@
+class A{ _v:4; }
+A::peek:method{ return _v; };
+println(A().peek);

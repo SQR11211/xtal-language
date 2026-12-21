@@ -1,0 +1,2 @@
+if(v:0){ println(v); }
+if(v:null){ println(false); }else{ println(v===null); }

@@ -1,0 +1,5 @@
+left: 5;
+right: 8;
+left,right = right,left;
+println(left);
+println(right);

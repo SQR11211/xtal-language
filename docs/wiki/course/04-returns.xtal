@@ -1,0 +1,6 @@
+fun summary(){
+    return 3, 60;
+}
+count,total: summary();
+println(count);
+println(total);

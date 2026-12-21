@@ -1,0 +1,72 @@
+{
+  "author_source": "e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3",
+  "wiki_baseline": "b8764e270ed1e51f6ba2472c865995e387028fec",
+  "cli_sha256": "8d5764c7c522bf937f1fa00771a95edf0af2670fdd060e2ebb0c8d3936e81c1b",
+  "script_checks": "69/69 (including expected diagnostics)",
+  "argv_manual_checks": [
+    {
+      "label": [],
+      "stdout": "give an activity name\n",
+      "stderr_empty": true,
+      "exit": 0
+    },
+    {
+      "label": [
+        "evening walk"
+      ],
+      "stdout": "track: evening walk\n",
+      "stderr_empty": true,
+      "exit": 0
+    },
+    {
+      "label": [
+        "walk"
+      ],
+      "stdout": "track: walk\n",
+      "stderr_empty": true,
+      "exit": 0
+    }
+  ],
+  "fresh_start": {
+    "environment": "empty HOME on Linux with existing build tools",
+    "checks": [
+      "tool lookup: 6/6 in dash and Bash",
+      "chapter 23 clean git clone and pinned checkout",
+      "make -C gcc -j4 xtal",
+      "version: xtal 1.1.0.0",
+      "hello.xtal: Hello, Xtal! / 5",
+      "intentional XRE1021 followed by corrected stdout and empty stderr"
+    ],
+    "not_run": "optional Debian package installation"
+  },
+  "cpp_native_checks": "15 exact output lines, empty stderr, exit 0, local same-build Code round trip",
+  "existing_cases": {
+    "probes": "37/37 passed; expected diagnostic cases: 4",
+    "advanced": "7/7 passed; expected diagnostic cases: 0"
+  },
+  "scope": "stock r483 on Linux x86-64 with GCC; no GUI, legacy binary, Windows, or thread-enabled execution claimed",
+  "structure": {
+    "source_commit": "e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3",
+    "languages": [
+      "en",
+      "ja",
+      "zh-TW"
+    ],
+    "pages_each": 32,
+    "markdown_pages": 96,
+    "pinned_link_occurrences": 4173,
+    "distinct_pinned_source_targets": 1349,
+    "relative_link_occurrences": 1119,
+    "pinned_line_ranges_checked_against_optional_source": 3960,
+    "exact_opcode_declaration_and_dispatch_targets": 510,
+    "checks": [
+      "same page inventory",
+      "heading depths; table rows; list items; fenced blocks",
+      "code examples ignoring translated comments",
+      "pinned source reference multiset",
+      "relative Markdown links",
+      "optional checkout line ranges and opcode source identifiers"
+    ],
+    "errors": []
+  }
+}

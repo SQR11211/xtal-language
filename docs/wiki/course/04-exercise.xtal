@@ -1,0 +1,8 @@
+fun missing(minutes, goal: 20){
+    if(minutes >= goal){
+        return 0;
+    }
+    return goal - minutes;
+}
+println(missing(15));
+println(missing(25));

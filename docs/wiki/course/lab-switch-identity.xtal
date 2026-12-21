@@ -1,0 +1,5 @@
+a:[1];
+switch(a){ case([1]){ println("equal copy"); } case(a){ println("same object"); }}
+switch(4){ case(4.0){ println("float"); } case(4){ println("int"); }}
+for(i:0; i<2; ++i){ switch(i){ case(0){ break; }} println("loop body end"); }
+println("after loop");

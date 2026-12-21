@@ -1,0 +1,5 @@
+a:["x",2,3.5,];
+m:["one":1,5:"five",];
+println(a[0]);
+println(a[1]);
+println(m[5]);

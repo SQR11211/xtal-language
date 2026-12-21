@@ -1,0 +1,10 @@
+class A{
+    + _v;
+    initialize(v){ _v=v; }
+    val{ return _v+1; }
+}
+class B(A){
+    initialize(v){ A::initialize(v); }
+    val{ return A::val()+3; }
+}
+println(B(5).val);

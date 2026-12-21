@@ -1,0 +1,12 @@
+i:12; i+=2; println(i);
+i-=1; println(i);
+i*=2; println(i);
+i/=2; println(i);
+i%=5; println(i);
+i&=1; println(i);
+i|=4; println(i);
+i^=2; println(i);
+i<<=1; println(i);
+i>>>=1; println(i);
+i = i >> 1; println(i);
+s:"x"; s~="y"; println(s);

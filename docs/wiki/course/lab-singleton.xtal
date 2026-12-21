@@ -1,0 +1,4 @@
+s:singleton{ f{ return 13; } };
+println(s.class===s);
+println(s.f);
+println(s::f());

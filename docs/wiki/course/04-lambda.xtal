@@ -1,0 +1,2 @@
+double: |n| n*2;
+println(double(6));

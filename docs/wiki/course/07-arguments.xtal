@@ -1,0 +1,5 @@
+if(argv.size < 2){
+    println("give an activity name");
+}else{
+    println("track: " ~ argv[1]);
+}

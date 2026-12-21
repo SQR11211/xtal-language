@@ -1,0 +1,8 @@
+fun answer{ return 42; }
+println(answer());
+f: |a,b|{ return a+b; }
+println(f(10,20));
+recur: fun(n){ return n<=1 ? 1 : n*callee(n-1); };
+println(recur(5));
+value: dofun{ return 5; };
+println(value);

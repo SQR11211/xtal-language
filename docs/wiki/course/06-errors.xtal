@@ -1,0 +1,12 @@
+fun checked_minutes(n){
+    if(n < 0){
+        throw "minutes must not be negative";
+    }
+    return n;
+}
+try{
+    println(checked_minutes(-5));
+}catch(e){
+    println(e.message);
+}
+println(checked_minutes(5));

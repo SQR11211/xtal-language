@@ -1,0 +1,5 @@
+week: [:];
+week["Mon"] = 15;
+week["Tue"] = 25;
+println(week["Mon"]);
+println(week["Sun"] === undefined);

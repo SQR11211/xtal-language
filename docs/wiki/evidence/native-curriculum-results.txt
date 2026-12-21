@@ -1,0 +1,16 @@
+types:9,2.5,north,string,absent
+array-at:20
+array-each:10,20
+array-bound:RuntimeError
+map-absent:undefined
+map-default:7,size:1
+map-each:north,3
+call:52,59,send-length:3
+send2:18,member-absent:undefined
+top-level:20,8
+inherits:9,7,7
+managed-custom:10
+trusted-code-roundtrip:20
+compile-failure:CompileError,null-code:yes
+execution-throw:trail
+PASS: exact stdout, empty stderr, exit 0

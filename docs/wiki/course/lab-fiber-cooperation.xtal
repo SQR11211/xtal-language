@@ -1,0 +1,5 @@
+a:fiber{ println("a1"); yield; println("a2"); };
+b:fiber{ println("b1"); yield; println("b2"); };
+a(); b(); a(); b();
+println(a.is_alive);
+println(b.is_alive);

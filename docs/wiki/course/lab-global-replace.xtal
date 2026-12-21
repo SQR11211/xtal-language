@@ -1,0 +1,3 @@
+global::lesson_total:12;
+global::lesson_total:34;
+println(global::lesson_total);

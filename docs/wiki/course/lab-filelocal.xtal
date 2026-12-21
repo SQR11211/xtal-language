@@ -1,0 +1,8 @@
+x: 12;
+println(this === filelocal);
+println(filelocal::println === println);
+{
+    x: 7;
+    println(x);
+    println(filelocal::x);
+}

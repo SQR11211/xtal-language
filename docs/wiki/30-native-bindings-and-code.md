@@ -1,0 +1,75 @@
+# C++ track II: register a class, return to the host and read your own bytecode
+
+**English** · [日本語](ja/30-native-bindings-and-code.md) · [繁體中文](zh-TW/30-native-bindings-and-code.md)
+
+This continues [C++ track I](29-native-value-boundary.md) with the same runnable host. Read the boundary in three parts: what the compiler produces, what a call returns, and which C++ names the runtime lets the script reach. They are related but not interchangeable.
+
+## An explicit return, or the top-level object
+
+The [local Xtal fixture](native/course_return.xtal) contains `return 12 + 8;` at the top level. The host calls `load(script_path)`, checks for failure, then reads the returned Int as 20. When it separately compiles and calls `count: 8;` with no explicit top-level return, it gets an object for those top-level names, rather than the number 8 itself. The fixture reads `count` from that object and reports 8. The host can therefore read a file's exports without assuming every script's result is a number. This distinction matters even if both pieces of code parse successfully.
+
+```cpp
+    AnyPtr top_explicit = load(script_path);
+    if (report_unexpected("load return")) return 16;
+    AnyPtr top_implicit = eval_source("count: 8;");
+    if (report_unexpected("implicit top level")) return 17;
+    AnyPtr exposed = top_implicit->member(Xid(count));
+    std::printf("top-level:%d,%d\n", (int)top_explicit->to_i(),(int)exposed->to_i());
+    if (report_unexpected("top-level value")) return 18;
+```
+
+Source: [doc/usedoc.cpp:299–348](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L299-L348) · [doc/usedoc.cpp:128–142](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L128-L142)
+
+## Expose a constructor and a real inheritance relationship
+
+C++ defines `TrailCounter : public TrailBase`, but Xtal must also learn that relationship. `Xregister(Lib)` exposes the class under `lib`. `Xinherit(TrailBase)` records the parent with Xtal. `Xdef_ctor1(int)` describes a one-int constructor, and the immediately following `Xparam(seed, 4)` gives that argument's script name and default. C++ can create the type directly; the script only sees it after the host requests the bindings with `cpp_class<T>()` and registration has run. The old author example uses a different, misleading registration spelling for its subclass; the fixture uses the namespace `Lib` for both classes.
+
+```cpp
+XTAL_PREBIND(TrailBase) { Xregister(Lib); }
+XTAL_BIND(TrailBase) { Xdef_method(advance); }
+XTAL_PREBIND(TrailCounter) {
+    Xregister(Lib);
+    Xinherit(TrailBase);
+    Xdef_ctor1(int);
+        Xparam(seed, 4);
+}
+```
+
+Try the two constructor calls used in the fixture. `lib::TrailCounter()` starts at the default of 4 and uses the inherited `advance(5)` to reach 9. `lib::TrailCounter(seed: 7)` gives 7, which the host reads successfully through both `ptr_cast<TrailCounter>` and `ptr_cast<TrailBase>`. Those are checks of the same receiver, not two independently constructed objects. In the next check C++ uses `xnew<TrailCounter>(6)` directly, receives a managed handle and calls `advance(4)`, which gives 10. This covers a custom managed native object in addition to the managed Array in the previous chapter.
+
+Source: [doc/usedoc.cpp:350–459](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L350-L459) · [src/xtal/xtal_bind.h:3027–3040](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_bind.h#L3027-L3040) · [src/xtal/xtal_smartptr.h:576–597](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_smartptr.h#L576-L597)
+
+## Make a Code object, serialize it, then call its reconstructed form
+
+The **bytecode** here is the VM's instruction data plus associated serialized information; it is not a native machine-code executable. The first stage calls `compile_file`, checks for a real `CodePtr`, then serializes it to an output `FileStream` and closes the stream. It has not run the script yet. The second stage opens that newly produced file, deserializes it, uses a checked `ptr_cast<Code>`, and calls the result only if the type check succeeds. The same trusted source now returns 20 through both the direct file path and the local round trip. The verifier's temporary directory is discarded afterwards.
+
+```cpp
+    {
+        CodePtr compiled = compile_file(script_path);
+        if (report_unexpected("compile for bytecode") || !compiled) return 23;
+        FileStreamPtr out = xnew<FileStream>(roundtrip_path, Xs("w"));
+        out->serialize(compiled);
+        out->close();
+        if (report_unexpected("write bytecode")) return 24;
+    }
+    {
+        FileStreamPtr in = xnew<FileStream>(roundtrip_path, Xs("r"));
+        AnyPtr blob = in->deserialize();
+        if (report_unexpected("read locally generated bytecode")) return 25;
+        CodePtr code = ptr_cast<Code>(blob);
+        if (!code) return 26;
+        AnyPtr value = code->call();
+        if (report_unexpected("call code from bytecode")) return 27;
+        std::printf("trusted-code-roundtrip:%d\n", (int)value->to_i());
+    }
+```
+
+This establishes a round trip in one known configuration. It does not establish cross-version binary compatibility, arbitrary input safety or portability of the format to another host. Treat serialized code as executable input. Only regenerate and reload your own local fixture here; do not pass an untrusted archive or file into the deserializer. [Chapter 09](09-io-module.md) covers serialized objects; [chapter 12](12-vm.md) covers instruction layout. Neither one substitutes for checking the object you got back before calling it.
+
+Source: [doc/usedoc.cpp:461–479](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L461-L479) · [src/xtal/xtal_serializer.cpp:7–33](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_serializer.cpp#L7-L33)
+
+## Exercise and answer: identify the exact phase that failed
+
+Before running the two last fixture cases, predict whether each failure happens while compiling or executing. The first input is the invalid source string `class :`. The second compiles correctly but its body explicitly throws `"trail"`. Read only the error message in the second case and distinguish the empty `CodePtr` in the first. The fixture prints `compile-failure:CompileError,null-code:yes` followed by `execution-throw:trail`. This distinction also applies inside running scripts that call `compile` themselves; a compile error is about a phase, not a claim that the whole application had not started.
+
+[Wiki contents](README.md)

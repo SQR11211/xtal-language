@@ -1,0 +1,5 @@
+fun reached(minutes, goal: 20){
+    return minutes >= goal;
+}
+println(reached(15));
+println(reached(15, goal: 10));

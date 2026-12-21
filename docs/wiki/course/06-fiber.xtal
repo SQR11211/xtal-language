@@ -1,0 +1,9 @@
+next_goal: fiber(){
+    yield 10;
+    yield 20;
+}
+println(next_goal());
+println(next_goal());
+println(next_goal.is_alive);
+next_goal();
+println(next_goal.is_alive);

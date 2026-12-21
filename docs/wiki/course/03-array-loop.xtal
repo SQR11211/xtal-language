@@ -1,0 +1,6 @@
+minutes: [15, 25, 20];
+total: 0;
+minutes{ |n|
+    total += n;
+}
+println(total);

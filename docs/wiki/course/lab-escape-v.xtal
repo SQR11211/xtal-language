@@ -1,0 +1,2 @@
+s:"a\vb";
+s{ println(it.ascii); }

@@ -1,0 +1,252 @@
+{
+  "01-hello": {
+    "stdout": "Hello, Xtal!\n5\n"
+  },
+  "01-exercise": {
+    "stdout": "My first Xtal program\n28\n"
+  },
+  "01-bad-name": {
+    "stdout": "",
+    "stderr_contains": [
+      "XRE1021",
+      "prnitln"
+    ]
+  },
+  "02-values": {
+    "stdout": "Ada\n7\n2 + 3\n5\n"
+  },
+  "02-branch": {
+    "stdout": "goal reached\n"
+  },
+  "02-exercise": {
+    "stdout": "5\n"
+  },
+  "03-loop": {
+    "stdout": "10\n"
+  },
+  "03-array-loop": {
+    "stdout": "60\n"
+  },
+  "03-exercise": {
+    "stdout": "2\n"
+  },
+  "04-functions": {
+    "stdout": "false\ntrue\n"
+  },
+  "04-returns": {
+    "stdout": "3\n60\n"
+  },
+  "04-exercise": {
+    "stdout": "5\n0\n"
+  },
+  "05-map": {
+    "stdout": "15\ntrue\n"
+  },
+  "05-class": {
+    "stdout": "15\n40\n40\n"
+  },
+  "05-exercise": {
+    "stdout": "15\n5\n"
+  },
+  "06-fiber": {
+    "stdout": "10\n20\ntrue\nfalse\n"
+  },
+  "06-errors": {
+    "stdout": "minutes must not be negative\n5\n"
+  },
+  "06-exercise": {
+    "stdout": "10\n20\n30\nfalse\n"
+  },
+  "07-capstone": {
+    "stdout": "total: 60\ndays at goal: 2\ntotal: 0\ndays at goal: 0\nminutes must not be negative\n"
+  },
+  "07-exercise": {
+    "stdout": "60\n1\n"
+  },
+  "03-while": {
+    "stdout": "1\n2\n3\n"
+  },
+  "03-array-edit": {
+    "stdout": "15\n20\n2\n"
+  },
+  "04-swap": {
+    "stdout": "8\n5\n"
+  },
+  "04-lambda": {
+    "stdout": "12\n"
+  },
+  "lab-filelocal": {
+    "stdout": "true\ntrue\n7\n12\n"
+  },
+  "lab-callable": {
+    "stdout": "42\n30\n120\n5\n"
+  },
+  "lab-first-step": {
+    "stdout": "true\nfalse\nfalse\ntrue\nfalse\ntrue\nfalse\nnull\nnull\n"
+  },
+  "lab-first-step-alone": {
+    "stdout": "undefined\ntrue\nfalse\nundefined\ntrue\nfalse\n"
+  },
+  "lab-if-scope": {
+    "stdout": "0\ntrue\n"
+  },
+  "lab-if-not-assign": {
+    "stdout": "",
+    "stderr_contains": [
+      "XCE1002"
+    ]
+  },
+  "lab-while-no-definition": {
+    "stdout": "",
+    "stderr_contains": [
+      "XCE1002"
+    ]
+  },
+  "lab-switch-identity": {
+    "stdout": "same object\nint\nafter loop\n"
+  },
+  "lab-initializers": {
+    "stdout": "x\n2\nfive\n"
+  },
+  "lab-format": {
+    "stdout": "true\n7%\n7\na[b]c\ntrue\nHi Ada\nhello\n"
+  },
+  "lab-format-bad-delimiter": {
+    "stdout": "",
+    "stderr_contains": [
+      "XCE1017"
+    ]
+  },
+  "lab-escape-v": {
+    "stdout": "97\n92\n118\n98\n"
+  },
+  "lab-named-default": {
+    "stdout": "4\ntrue\n"
+  },
+  "lab-named-required": {
+    "stdout": "",
+    "stderr_contains": [
+      "XRE1006"
+    ]
+  },
+  "lab-assignment": {
+    "stdout": "2\n2\n"
+  },
+  "lab-assignment-no-expression": {
+    "stdout": "",
+    "stderr_contains": [
+      "XCE1002"
+    ]
+  },
+  "lab-increment-postfix-denied": {
+    "stdout": "",
+    "stderr_contains": [
+      "XCE1002"
+    ]
+  },
+  "lab-shift-assignment": {
+    "stdout": "",
+    "stderr_contains": [
+      "XCE1001"
+    ]
+  },
+  "lab-compound": {
+    "stdout": "14\n13\n26\n13\n3\n1\n5\n7\n14\n7\n3\nxy\n"
+  },
+  "lab-direct-parent": {
+    "stdout": "9\n"
+  },
+  "lab-two-bases": {
+    "stdout": "true\ntrue\n11\n22\nB\nA\n"
+  },
+  "lab-singleton": {
+    "stdout": "true\n13\n13\n"
+  },
+  "lab-computed-name": {
+    "stdout": "12\n12\ntrue\ntrue\n"
+  },
+  "lab-duplicate-member": {
+    "stdout": "",
+    "stderr_contains": [
+      "XRE1011"
+    ]
+  },
+  "lab-global-replace": {
+    "stdout": "34\n"
+  },
+  "lab-array-map-conversion": {
+    "stdout": "[1, 2, 3]\n7\n"
+  },
+  "lab-custom-rebind": {
+    "stdout": "7\n4\n"
+  },
+  "lab-custom-mutate": {
+    "stdout": "7\n7\n"
+  },
+  "lab-index-setter": {
+    "stdout": "true\n8\n"
+  },
+  "lab-aliasing": {
+    "stdout": "[1, 2]\nxy\nx\n"
+  },
+  "lab-catch-expression": {
+    "stdout": "fallback\n"
+  },
+  "lab-if-ternary": {
+    "stdout": "7\n8\n"
+  },
+  "lab-literal-utf8": {
+    "stdout": "100\n0.05\n"
+  },
+  "lab-fiber-cooperation": {
+    "stdout": "a1\nb1\na2\nb2\nfalse\nfalse\n"
+  },
+  "lab-field-setter": {
+    "stdout": "1\n7\n"
+  },
+  "lab-protected-private": {
+    "stdout": "3\n4\n"
+  },
+  "lab-protected-denied": {
+    "stdout": "",
+    "stderr_contains": [
+      "XRE1017"
+    ]
+  },
+  "lab-private-denied": {
+    "stdout": "",
+    "stderr_contains": [
+      "XRE1017"
+    ]
+  },
+  "lab-raw-field-denied": {
+    "stdout": "",
+    "stderr_contains": [
+      "XCE1002"
+    ]
+  },
+  "lab-late-raw-field-denied": {
+    "stdout": "",
+    "stderr_contains": [
+      "XCE1023"
+    ]
+  },
+  "lab-fetched-this": {
+    "stdout": "4\n9\n"
+  },
+  "lab-tail-call": {
+    "stdout": "before\n"
+  },
+  "lab-grouped-call": {
+    "stdout": "before\nran\nafter\n"
+  },
+  "lab-inherited-slot-denied": {
+    "stdout": "",
+    "stderr_contains": [
+      "XCE1023"
+    ]
+  },
+  "07-arguments": {
+    "stdout": "give an activity name\n"
+  }
+}

@@ -1,0 +1,5 @@
+for(i:0; i<3; ++i){ println(first_step); }
+i:0;
+while(i<2){ println(first_step); ++i; }
+[3,4]{ println(first_step); }
+for(j:0;;++j){ println(first_step); if(j>=1){ break; } }

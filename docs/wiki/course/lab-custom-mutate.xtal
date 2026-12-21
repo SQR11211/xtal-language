@@ -1,0 +1,10 @@
+class Num{
+    + _v;
+    initialize(v){ _v=v; }
+    op_add_assign#Int(i){ _v+=i; return this; }
+}
+n:Num(4);
+saved:n;
+n+=3;
+println(n.v);
+println(saved.v);

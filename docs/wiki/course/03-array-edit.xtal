@@ -1,0 +1,7 @@
+minutes: [];
+minutes.push_back(15);
+minutes.push_back(25);
+println(minutes[0]);
+minutes[0] = 20;
+println(minutes[0]);
+println(minutes.size);

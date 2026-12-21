@@ -1,0 +1,2 @@
+println("My first Xtal program");
+println(7 * 4);

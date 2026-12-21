@@ -1,0 +1,7 @@
+class A{}
+k:"value";
+A::(k):method{ return 12; };
+println(A().(k));
+println(A::(k)());
+println(A().?("missing")===undefined);
+println(A::?("missing")===undefined);

@@ -1,0 +1,7 @@
+name: "Ada";
+steps: 4;
+steps = steps + 3;
+println(name);
+println(steps);
+println("2 + 3");
+println(2 + 3);

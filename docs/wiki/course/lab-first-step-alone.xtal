@@ -1,0 +1,6 @@
+for(i:0;;++i){
+    println(first_step);
+    println(first_step===undefined);
+    println(first_step===null);
+    if(i>=1){ break; }
+}

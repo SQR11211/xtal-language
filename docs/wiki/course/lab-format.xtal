@@ -1,0 +1,11 @@
+fmt: %f[%d%%];
+println(fmt is String);
+println(fmt(7));
+println("%d"(7));
+println(%[a[b]c]);
+t: %t[hello];
+println(t is Text);
+assign_text_map(["hello":"Hi %(who)s"]);
+println(t(who:"Ada"));
+assign_text_map([:]);
+println(t());

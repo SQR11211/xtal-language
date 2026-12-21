@@ -1,0 +1,10 @@
+class Meter{
+    + _n;
+    get_fun{ return fun{ return this.n; }; }
+    get_method{ return method{ return this.n; }; }
+    transfer(m){ return m(); }
+}
+a:Meter(); a.n=4;
+b:Meter(); b.n=9;
+println(b.transfer(a.get_fun));
+println(b.transfer(a.get_method));

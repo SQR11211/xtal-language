@@ -1,0 +1,12 @@
+class Tracker{
+    + _minutes;
+    add(n){
+        _minutes += n;
+        return _minutes;
+    }
+}
+t: Tracker();
+t.minutes = 0;
+println(t.add(15));
+println(t.add(25));
+println(t.minutes);

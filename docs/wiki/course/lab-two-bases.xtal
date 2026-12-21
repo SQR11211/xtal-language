@@ -1,0 +1,11 @@
+class A{ left{ return 11; } both{ return "A"; }}
+class B{ right{ return 22; } both{ return "B"; }}
+class C(A,B){}
+class D(B,A){}
+c:C();
+println(c is A);
+println(c is B);
+println(c.left);
+println(c.right);
+println(c.both);
+println(D().both);

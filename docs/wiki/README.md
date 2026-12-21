@@ -9,7 +9,7 @@ This book teaches the original Xtal, a scripting language created by Tatsunori I
 This guide uses **Google Code SVN r483** (2013-11-14 UTC), the latest original trunk snapshot we could verify. Its rebuilt command-line tool reports **xtal 1.1.0.0**. The source pin is `e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3`; 192 of the mirror’s 200 tracked files match the archived trunk byte for byte at the same paths. The provenance record explains the other paths. A source snapshot does not identify a game's Xtal version or rule out later work that was never archived.
 
 ## Your first run and where to go next
-- **Start here if you're new.** In the [build instructions](14-verification.md), build the interpreter: it is the program that runs Xtal files. Then follow the [first program](01-orientation.md) and check that it prints `Hello, Xtal`. Continue with chapters 02–08, keeping the short recipes in [chapter 20](20-cookbook.md) at hand. When you reach [chapter 05](05-values.md), try receiving three results in two variables: the second variable can contain a `Values` tail instead of a single value.
+- **New to programming?** Start with the [seven-lesson course](23-start-course.md). It explains how to save and run the first script, then takes you through decisions, repetition, functions, containers, objects, Fibers and a finished project. Each lesson has a checked exercise and answer. Lesson 1 includes the Linux setup from an empty folder. Use the [full build and test guide](14-verification.md) for reproducing the reference, not as a prerequisite.
 - **When you want to embed Xtal or implement a runner**, begin by observing an example, then follow how values are adjusted (05), how a method is chosen (06 and 22), what can suspend (08), how files load (09), how calls cross into C++ (11), and how compiled instructions run (12 and 17). Reproduce the example with chapter 14 before changing an implementation.
 - **To check a claim,** find its coverage in chapter 15, look up the type or contract in 21 or 22, and try a relevant counterexample from 19. A *probe* is a small runnable check with a stated result. Use its pinned sources to see why the result matters. Chapter 16 tells you how names are registered. Registration, or a script parsing without error, is not evidence that two implementations behave the same.
 
@@ -43,6 +43,15 @@ Use each kind of evidence for what it can establish. **Run** means we recorded a
 - 20. [Nine practical recipes for reading troublesome code](20-cookbook.md)
 - 21. [Builtin type guide: find the right family of methods](21-type-guide.md)
 - 22. [Precision reference: precedence, dispatch and library contracts](22-precision.md)
+- 23. [Learn Xtal from zero: run your first program](23-start-course.md)
+- 24. [Lessons 2–3: names, decisions and repetition](24-course-values-and-loops.md)
+- 25. [Lessons 4–5: give work a name, then model a little state](25-course-functions-and-objects.md)
+- 26. [Lessons 6–7: pause, handle errors and finish a small project](26-course-fibers-and-project.md)
+- 27. [Language laboratory: precise r483 syntax and behavior](27-language-laboratory.md)
+- 28. [Object laboratory: fields, inheritance, dynamic names and mutation](28-object-laboratory.md)
+- 29. [C++ track I: values, ownership and calls across the boundary](29-native-value-boundary.md)
+- 30. [C++ track II: register a class, return to the host and read your own bytecode](30-native-bindings-and-code.md)
+- 31. [Coverage guide: from the original documents to practice](31-teaching-coverage.md)
 
 ## Shared sources, evidence and reproduction
 
@@ -62,3 +71,7 @@ Use each kind of evidence for what it can establish. **Run** means we recorded a
 - [Check edition structure and links](verify_structure.py)
 - [Upstream MIT notice](notices/upstream-MIT.txt)
 - [Other upstream notices](notices/upstream-notices.txt)
+
+- [Curriculum scripts and checker](verify_curriculum.py)
+- [Native curriculum checker](verify_native_curriculum.py)
+- [Doxygen teaching coverage](31-teaching-coverage.md)

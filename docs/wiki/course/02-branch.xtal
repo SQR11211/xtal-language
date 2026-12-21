@@ -1,0 +1,6 @@
+minutes: 25;
+if(minutes >= 20){
+    println("goal reached");
+}else{
+    println("keep going");
+}

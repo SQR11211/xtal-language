@@ -1,0 +1,6 @@
+i:1;
+++i;
+println(i);
+j:1;
+j++;
+println(j);

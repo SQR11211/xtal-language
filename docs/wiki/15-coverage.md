@@ -30,4 +30,6 @@ The focused advanced suite adds seven independent probes, A01–A07, all matchin
 
 Chapter 16 gives you 788 source entries organized into 78 groups. Use them to locate a declaration or alias, not as 788 complete API contracts. If you need an example of what a contract looks like, chapter 22 describes selected methods with arguments, effects on the receiver, and boundary conditions. It is not proof for all registered methods.
 
+For hands-on examples, see the [language laboratory](27-language-laboratory.md), [object laboratory](28-object-laboratory.md), [native value boundary](29-native-value-boundary.md) and [binding/bytecode laboratory](30-native-bindings-and-code.md). The [Doxygen teaching coverage guide](31-teaching-coverage.md) separates taught and verified examples from source-only or unverified material.
+
 [Contents](README.md)

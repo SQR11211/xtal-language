@@ -1,0 +1,8 @@
+class A{
+    protected hidden{ return 3; }
+    private secret{ return 4; }
+    read_secret{ return this.secret; }
+}
+class B(A){ read_hidden{ return this.hidden; } }
+println(B().read_hidden);
+println(A().read_secret);

@@ -1,0 +1,10 @@
+class Gauge{
+    _n: 2;
+    + _reads:0;
+    n{ ++_reads; return _n; }
+    set_n(v){ _n=v; }
+}
+g:Gauge();
+g.n += 5;
+println(g.reads);
+println(g.n);

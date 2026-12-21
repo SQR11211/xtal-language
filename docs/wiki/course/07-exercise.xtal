@@ -1,0 +1,17 @@
+fun weekly_stats(minutes, goal: 20){
+    total: 0;
+    reached: 0;
+    minutes{ |n|
+        if(n < 0){
+            throw "minutes must not be negative";
+        }
+        total += n;
+        if(n >= goal){
+            ++reached;
+        }
+    }
+    return total, reached;
+}
+total,reached: weekly_stats([15,25,20], goal: 25);
+println(total);
+println(reached);

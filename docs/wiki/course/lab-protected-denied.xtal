@@ -1,0 +1,2 @@
+class A{ protected hidden{ return 3; } }
+println(A().hidden);

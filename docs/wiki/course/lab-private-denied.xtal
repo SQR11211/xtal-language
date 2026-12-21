@@ -1,0 +1,2 @@
+class A{ private secret{ return 4; } }
+println(A().secret);

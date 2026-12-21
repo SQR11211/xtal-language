@@ -1,0 +1,2 @@
+println([1,2,3].each[]);
+println(["x":7].pairs[:]["x"]);

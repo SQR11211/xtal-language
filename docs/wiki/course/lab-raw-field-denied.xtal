@@ -1,0 +1,2 @@
+class A{ + _v:4; }
+println(A()._v);

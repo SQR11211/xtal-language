@@ -1,0 +1,7 @@
+minutes: 15;
+goal: 20;
+if(minutes >= goal){
+    println("goal reached");
+}else{
+    println(goal - minutes);
+}

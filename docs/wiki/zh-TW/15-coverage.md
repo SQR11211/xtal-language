@@ -30,4 +30,6 @@
 
 第 16 章有 788 筆原始碼項目、分成 78 組，適合拿來查宣告或別名，不是 788 份完整的 API 規格。想知道一個方法的規格要記到什麼程度，可以看第 22 章：它挑選部分方法說明引數、會不會改動接收者，以及邊界情況，不代表每個註冊方法都已驗證。
 
+要動手試例子，可看[語言實驗](27-language-laboratory.md)、[物件實驗](28-object-laboratory.md)、[原生值與介面](29-native-value-boundary.md)及[註冊與位元碼](30-native-bindings-and-code.md)。[Doxygen 教學覆蓋指南](31-teaching-coverage.md)會分清哪些已教並實跑、哪些只看原始碼、哪些未驗證。
+
 [回到首頁](README.md)
