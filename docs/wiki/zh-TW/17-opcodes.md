@@ -2,7 +2,7 @@
 
 [English](../17-opcodes.md) · [日本語](../ja/17-opcodes.md) · **繁體中文**
 
-以下是作者指令宣告索引。NUMBER 為 opcode，型別與名稱是宣告的欄位；巨集名稱的尾數是欄位數，不是 byte 長度。位元組位置／offset、註解與 VM 各分支皆可點回原碼。這不是重編譯檔案格式的跨版本承諾。
+「指令碼」（opcode）是 VM 用來選擇指令的編號。「運算元」是指令要讀的額外資訊，例如輸出的位置或常數編號。表中的 `NUMBER` 就是指令碼，而運算元欄列出宣告的型別與名稱。定義巨集名稱末尾的數字表示欄位個數，不是整條指令的位元組長度。點「定義」和「VM」兩欄可看到這個版本的配置和執行方式，但不能據此保證不同版本的位元碼相容。
 
 |編號|指令|操作數（type name）|宣告|VM|
 |---:|---|---|---|---|
@@ -93,6 +93,6 @@
 |84|InstMAX|無|[L1102](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_inst.h#L1102)|[L2014](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_vmachine.cpp#L2014)|
 
 
-最後一個編號宣告 InstMAX（84）是上限／哨兵，不要把它計成一般程式指令。
+編號最後一列 `84` 是 `InstMAX`。它用來標記指令範圍的上限，不是腳本會用到的一般指令；查表時可以保留這一列，但不要把它算成另一個普通運算。
 
 [回到首頁](README.md)

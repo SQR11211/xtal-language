@@ -2,19 +2,19 @@
 
 [English](../01-orientation.md) · **日本語** · [繁體中文](../zh-TW/01-orientation.md)
 
-本書で扱うのは Tatsunori Ishibashi が C++ で実装した、組み込み用の動的スクリプト言語 Xtal である。Crystal ではなく、ゲームのホスト API や個々の移植版を言語仕様とはしない。スクリプトを書きたい読者はクラス・反復まで順に読み、他の処理系を検証したい場合は第5章の多値実験から Fiber、VM、検証へ進むとよい。
+Xtal は Tatsunori Ishibashi のスクリプト言語で、Crystal とは別の言語である。C++ のインタプリタはホストアプリケーションに組み込めるが、ここにある例を試すためにホストを用意したり、日本語の資料を読んだりする必要はない。まず下のプログラムを動かし、その後にクラスと反復まで読み進めよう。文法の学習より処理系の比較が目的なら、第 5 章の多値返却を起点に、Fiber、コンパイル済み命令を実行する仮想マシン（VM）、検証へ進める。ゲーム固有の API や移植版が、Xtal 自体の仕様を決めるわけではない。
 
 ### 「最新版」とは何か
-現存する Google Code trunk の最終スナップショットは r483（2013-11-14）、整理版 main は `e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3`。定数は 1,1,0,0 で、このコミットからビルドした CLI の出力も `xtal 1.1.0.0` である。SVN は出所、定数と実行結果は版番号を裏付ける別々の証拠である。Git に取り込んだ日はリリース日ではない。0.9.x の挙動は明示した箇所だけを比較する。 [README.md:1–16](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/README.md#L1-L16) · [src/xtal/xtal_utility.h:15–21](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_utility.h#L15-L21) · [Google Code 原プロジェクト](https://code.google.com/archive/p/xtal-language/)
+Google Code で確認できる最新の trunk は r483（2013-11-14）で、対応するミラーのソースを `e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3` に固定している。SVN リビジョンは対象ファイルを示す。版は定数 1、1、0、0 と、再ビルドした CLI が表示する `xtal 1.1.0.0` の両方で確認した。Git に取り込まれた日は、作者によるリリース日とは限らない。旧版 0.9.x の動作を扱う箇所には、その版を明記する。 [README.md:1–16](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/README.md#L1-L16) · [src/xtal/xtal_utility.h:15–21](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_utility.h#L15-L21) · [Google Code 原プロジェクト](https://code.google.com/archive/p/xtal-language/)
 
 ### 証拠の読み分け
-- **実測**：明記した作者テストまたは番号付きプローブを、このビルドと入力で実行した。全バージョンの保証ではない。
-- **原コード**：固定版の分岐、登録、テスト期待値。メソッドの存在だけで全環境の実行成功とはしない。
-- **作者文書**：Doxygen 原稿であり、実装より古い記述もあり得る。相違は相違として示し、実測扱いしない。
-- **未検証**：該当環境または根拠が足りない。言語全体を扱うことと全入力での正しさは別であり、反例も記録する。
+- **実行確認：** このビルドで作者のテストや番号付きのプローブを動かし、結果を記録したことを示す。その入力を確認したのであって、別の版の動作を保証するものではない。
+- **ソース確認：** 固定したコードで、実行経路や登録名、テストの期待値を確認できる。登録を読んだだけでは、例があらゆる環境で動くとは判断できない。
+- **作者の文書：** 元のマニュアルは Doxygen 形式で書かれている。実装より古い説明が残っていることがあるため、実行結果と矛盾すれば、差を区別して記す。
+- **未検証：** 必要な構成がなかったか、主張を確かめる手段が足りなかったことを示す。もっともらしい規則が一つの結果で崩れることもあるので、反例も試してほしい。
 
 ### 最短の編集・実行手順
-`hello.xtal` に `println("Hello, Xtal");` と書き、ルートで `bin/xtal.exe hello.xtal` を実行する。Linux でもこの名前で、Wine は不要。println は組み込み関数、`"text".p` はレシーバを返すメソッド送信であり、副作用まで同じとは限らない。stdout・stderr・終了値の三つを保存し、「落ちなかった」だけで合格にしない。古いバイナリは同梱せず、第14章の手順で構築する。
+[第 14 章](14-verification.md)の手順でコマンドライン用のインタプリタをビルドする。チェックアウトしたディレクトリに `println("Hello, Xtal");` を `hello.xtal` として保存し、そこで `bin/xtal.exe hello.xtal` を実行すると、`Hello, Xtal` が一行で表示される。Linux のビルドでもファイル名は `xtal.exe` だが、Wine は不要である。`println` は組み込み関数で、短い `"text".p` は文字列にメソッドを送り、元の文字列を返す。問題を調べるときは、標準出力、標準エラー、終了コードを分けて確認する。クラッシュしなくても失敗することがあり、この本には古い実行ファイルを同梱していない。
 
 ```xtal
 notes: [2, 5, 8];
@@ -23,7 +23,7 @@ notes{ |n| total += n; }
 println(total); // 15：定義、ブロック、呼び出しをまとめて見る
 ```
 
-ここではコロンで局所名を定義し、Array に値を持たせ、ブロックで消費してから合計を出力する。ゲームの更新周期、時間単位、描画 API は不要。テキスト .xtal、Code オブジェクト、直列化、GUI デバッガ、ホストメソッドを別の層として扱う。 [doc/doc.cpp:115–197](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L115-L197) · [gcc/xtal.cpp:41–106](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/gcc/xtal.cpp#L41-L106)
+`notes:` と `total:` が新しい名前を定義する。角括弧の中の三つの数値は Array に入る。波括弧はブロックで、各数値を `n` として受け取り `total` に加える。繰り返しが終わると `println(total)` が `15` を表示する。この四行を拡張子 `.xtal` のテキストファイルに保存し、`hello.xtal` と同じように実行してみよう。ゲームの時計や描画機能は使っていない。テキストのスクリプト、コンパイル済みの `Code` オブジェクト、その保存形式、GUI デバッガ、ホストが提供するメソッドはそれぞれ別である。 [doc/doc.cpp:115–197](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L115-L197) · [gcc/xtal.cpp:41–106](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/gcc/xtal.cpp#L41-L106)
 
 
 [目次](README.md)

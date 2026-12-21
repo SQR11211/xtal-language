@@ -3,14 +3,14 @@
 [English](../03-state-control.md) · **日本語** · [繁體中文](../zh-TW/03-state-control.md)
 
 ### 名前と値は別物
-`x: 7` は現在のスコープに名前を定義し、`x = 9` は既存の束縛を更新する。型は宣言でなく値に属し、null で初期化した名前と未定義名は異なる。03 の内側 `x: x` は外側の7で新規局所変数を初期化し、2を足して9を出す。外側は7のまま。その後のクロージャは捕捉した外側を更新し、内外とも8になる。作者は再帰的な `x: fun x` も試しており、すべての初期化を数値例の文字置換として扱えない。 [test/test_var_scope.xtal](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/test/test_var_scope.xtal)
+名前は値に付ける目印だと考えよう。`x: 7` は現在のスコープ（その名前が見える範囲）に定義し、`x = 9` は既存の名前の値を変える。型が付くのは値であり、定義時に名前の型を固定するわけではない。値が `null` でも名前は存在する。プローブ 03 では、内側の `x: x` は外側の `7` を受けてから 2 を加えて `9` を表示するが、外側は変わらない。後でクロージャ、つまり周囲の変数を使い続けられる関数が外側の `x` を増やすと、どちらからも `8` が見える。作者は再帰する `x: fun x` もテストしているので、初期化を単純な文字の置換として扱ってはいけない。 [test/test_var_scope.xtal](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/test/test_var_scope.xtal)
 
-`null` はオブジェクトなし、`undefined` は足りない戻り値や存在しない任意成員、`false` は真偽値。条件中では三つとも偽で、同一性には `===` を使う。0と空文字列は真（04）。Int は Float を継承して登録されるため06では両方の is が真だが、整数の内部表現が浮動小数点になったわけではない。内容の等しい別々の配列は等しくても同一ではない。 [src/xtal/xtal_bind.cpp:218–265](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_bind.cpp#L218-L265) · [doc/doc.cpp:321–377](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L321-L377)
+`null` はオブジェクトがないことを、`undefined` は結果やオプションのメンバーがないことなどを表し、`false` は真偽値である。条件では三つとも偽になるが、`===` で区別できる。0 と空文字列は真になる（プローブ 04）。プローブ 06 では `Int` が `Float` の派生クラスとして登録されているので、`4 is Float` と `4 is Int` は両方とも真である。整数の内部表現が浮動小数点になるという意味ではない。新しく作った二つの配列も、内容が等しくても同一のオブジェクトとは限らない。 [src/xtal/xtal_bind.cpp:218–265](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_bind.cpp#L218-L265) · [doc/doc.cpp:321–377](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L321-L377)
 
-名前解決失敗は undefined が正常に返ることと違う。既定ビルドの `Thread();` は XRE1021。字句上の局所、ファイルの `filelocal`、そこが継承する builtin、明示的な `lib::name` を区別する。`callee` は現在の呼出対象、`this` はレシーバまたは捕捉した文脈である。
+名前を見つけられない場合と、呼び出しが成功して `undefined` を返す場合は違う。既定のビルドで `Thread();` を試すと `XRE1021` が出る。範囲内のローカルなのか、現在のファイルの `filelocal` にあるのか、継承した組み込み名なのか、`lib::name` で明示する必要があるのかを確認しよう。`callee` は実行中の呼び出し可能な値を指し、`this` は受け手または保持した文脈を指す。
 
 ### 分岐と多方向選択
-文なら `if(cond){…}else{…}`、式なら `cond ? a:b`。switch の `case(2,4){…}` は値を複数挙げられ、独立した本体を持つ。C のフォールスルーではない。原稿による比較は `===`。18は2で hit、3で miss だが、すべての型を試したわけではない。switch 内の break は C の case 離脱ではなく、外側のループに作用し得る。 [doc/doc.cpp:1277–1336](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L1277-L1336) · [test/test_if.xtal](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/test/test_if.xtal)
+`if(cond){…}else{…}` は処理するブロックを選び、`cond ? a:b` は式の値を選ぶ。`switch` の `case(2,4){…}` には専用の本体があり、候補のどちらにも一致できる。C のように次の case へそのまま進むラベルではない。作者の文書では `===` で比較する。プローブ 18 は 2 に対して `hit`、3 に対して `miss` になることを示すが、あらゆる型を試したわけではない。case を終えるための `break` は不要で、書くと外側のループを抜ける場合がある。 [doc/doc.cpp:1277–1336](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L1277-L1336) · [test/test_if.xtal](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/test/test_if.xtal)
 
 ### ループの通常終了と早期終了
 |形式|動作|
@@ -20,9 +20,9 @@
 |ループの `else`|条件が一度も真でなかったときだけ実行。「break しなかった」とは別。|
 |`nobreak`|break がなければ0回でも実行。else との併用はしない。|
 |`outer: for(…){…}`|`break outer`／`continue outer` は指定した外側ループを対象とする。|
-12では空のループ二つが empty と normal を出し、すぐ break する三つ目は bad を出さない。原稿の `first_step` は最初の反復だけ真とされる。区切り文字等に使う前に個別に確認する。 [doc/doc.cpp:1338–1493](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L1338-L1493) · [test/test_for.xtal](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/test/test_for.xtal) · [test/test_nested_loops.xtal](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/test/test_nested_loops.xtal)
+プローブ 12 では、空のループに付いた `else` が `empty` を表示し、空のループに付いた `nobreak` が `normal` を表示する。三つ目のループは入った直後に抜けるので `bad` は表示されない。作者の文書では `first_step` は初回の反復だけ真になる。区切り文字などをこれで制御するなら、そのループを個別に試すとよい。 [doc/doc.cpp:1338–1493](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L1338-L1493) · [test/test_for.xtal](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/test/test_for.xtal) · [test/test_nested_loops.xtal](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/test/test_nested_loops.xtal)
 
-**診断例：** `if(index)` は添字0を除外しない。`if(map[k])` はキー欠落と格納された false を区別しない。欠落時の既定値が実際に undefined の場合だけ、その同一性で判別する。Map の既定値は変更可能である。
+**間違えやすい点：** `if(index)` では `0` を除外できない。また、`if(map[k])` ではキーがない場合と `false` が入っている場合を区別できない。欠けたキーの既定値が `undefined` なら、それと比較すると区別できる。ただし Map の既定値は変更できる。
 
 
 [目次](README.md)

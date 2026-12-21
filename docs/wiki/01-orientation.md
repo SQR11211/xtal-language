@@ -2,19 +2,19 @@
 
 **English** · [日本語](ja/01-orientation.md) · [繁體中文](zh-TW/01-orientation.md)
 
-This is Tatsunori Ishibashi’s Xtal, a dynamic scripting language implemented in C++ and designed for embedding. It is not Crystal. No Japanese is required; neither a game’s host API nor any port defines the language. To write scripts, read the first chapters through classes and iteration. To compare interpreters, start with the multiple-return experiment in chapter 5, then investigate fibers, the VM and verification.
+Xtal is a scripting language by Tatsunori Ishibashi, not Crystal. Its C++ interpreter can run inside a host application, but you do not need a host or any Japanese to follow the examples here. Start with the program below, then read through classes and iteration. If you are comparing interpreters rather than learning the syntax, start with the multiple-return experiment in chapter 5, then move on to Fibers, the virtual machine (VM) that runs compiled instructions, and verification. A game's host API or port is not a definition of Xtal.
 
 ### What does “latest” mean?
-The last available Google Code trunk snapshot is r483 (2013-11-14). The curated mirror’s main commit is `e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3`. The four constants are 1,1,0,0 and the CLI newly built from that commit prints `xtal 1.1.0.0`. SVN identifies the source; the constants and executable independently check the version. The Git import date is not an upstream release date. Older 0.9.x behavior is labeled explicitly. [README.md:1–16](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/README.md#L1-L16) · [src/xtal/xtal_utility.h:15–21](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_utility.h#L15-L21) · [Google Code project](https://code.google.com/archive/p/xtal-language/)
+The latest available Google Code trunk snapshot is r483 (2013-11-14). We pin its mirrored source to `e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3`. The SVN revision tells you which files you have. The four version constants 1, 1, 0, 0 and the rebuilt CLI’s output, `xtal 1.1.0.0`, independently identify the version. The date the source landed in Git is not the day the author released it. We label behavior from older 0.9.x versions wherever we mention it. [README.md:1–16](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/README.md#L1-L16) · [src/xtal/xtal_utility.h:15–21](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_utility.h#L15-L21) · [Google Code project](https://code.google.com/archive/p/xtal-language/)
 
 ### Reading the evidence
-- **Run:** the indicated original test or numbered probe actually executed on this build with this input. It does not prove all versions.
-- **Source:** a pinned branch of code, registration or test expectation. Existence of a method is not proof that its example passes on every platform.
-- **Author documentation:** the original Doxygen material. It can predate the implementation. Conflicts are described rather than relabeled as runtime evidence.
-- **Unverified:** the configuration or proof is missing. Covering a language does not prove all programs correct; counterexamples are part of the book.
+- **Run:** someone executed the named author test or numbered probe with this build and recorded the result. It is a check of that input, not a promise about other versions.
+- **Source:** the pinned code shows an implementation path, a registered name, or what a test expects. Reading a method's registration cannot tell you whether an example ran on every platform.
+- **Author documentation:** Doxygen is the format of the original manuals. They may describe an earlier version, so where they disagree with the runtime we report the difference.
+- **Unverified:** the necessary configuration was unavailable or the claim was not demonstrated. Try the counterexamples, too: one contrary result can overturn a rule that looked right.
 
 ### Shortest edit-run cycle
-Put `println("Hello, Xtal");` in `hello.xtal`. From the snapshot root, run `bin/xtal.exe hello.xtal`. Linux also uses this filename; Wine is unnecessary. `println` is a builtin function, while `"text".p` sends a method and returns its receiver. When testing, save stdout, stderr and exit status: “did not crash” is not success. Build from source as in chapter 14; no historical binary is shipped.
+Build the command-line interpreter as shown in [chapter 14](14-verification.md). Save `println("Hello, Xtal");` as `hello.xtal` in the checkout. From that directory, run `bin/xtal.exe hello.xtal`; the expected output is `Hello, Xtal` on its own line. The Linux build also calls the file `xtal.exe`; it does not require Wine. `println` is a built-in function. The shorter form `"text".p` sends a method to the string and gives back the string itself. When troubleshooting, record standard output, standard error and the exit code separately. A script can fail without a crash, and this guide does not ship a historical executable.
 
 ```xtal
 notes: [2, 5, 8];
@@ -23,7 +23,7 @@ notes{ |n| total += n; }
 println(total); // 15: see the definition, block and call in one example
 ```
 
-Here the colon defines a local, the Array stores the elements, the block consumes them, and only then is the total printed. No game tick, timing unit or renderer is needed. A .xtal file is text; Code objects, serialization, the GUI debugger and host methods are separate layers. [doc/doc.cpp:115–197](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L115-L197) · [gcc/xtal.cpp:41–106](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/gcc/xtal.cpp#L41-L106)
+Here `notes:` and `total:` introduce names. The square brackets hold three numbers in an Array. The braces are a block: it receives each number as `n` and adds it to `total`. After the loop, `println(total)` prints `15`. Put these four lines in a text file ending in `.xtal` and run it just as you ran `hello.xtal`. There is no game clock or renderer involved. A text script, a compiled `Code` object, its serialized form, the GUI debugger, and host-provided methods are different things. [doc/doc.cpp:115–197](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/doc.cpp#L115-L197) · [gcc/xtal.cpp:41–106](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/gcc/xtal.cpp#L41-L106)
 
 
 [Contents](README.md)

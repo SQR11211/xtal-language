@@ -2,22 +2,22 @@
 
 **English** · [日本語](ja/README.md) · [繁體中文](zh-TW/README.md)
 
-This is a reference to Tatsunori Ishibashi’s original Xtal, an embeddable, dynamically typed scripting language implemented in C++. English is the primary edition; Japanese and Traditional Chinese cover the same material. This is not a manual for any game, fork or specific host application.
+This book teaches the original Xtal, a scripting language created by Tatsunori Ishibashi. You can start without knowing Xtal, C++, or how interpreters work. Xtal is implemented in C++ and is designed to run inside another application, called a *host*. A script uses values such as numbers, strings and arrays; their types do not have to be written on every variable declaration. English is the main edition; Japanese and Traditional Chinese teach the same material. This is not a guide to a game's scripts or a particular fork.
 
 ## Which version?
 
-The latest original trunk snapshot we could substantiate is **Google Code SVN r483** (2013-11-14 UTC). The rebuilt CLI reports **xtal 1.1.0.0**. This does not say that a game used this version, or rule out private or unarchived later work. The mirror commit is `e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3`. Of its 200 tracked files, 192 match the archived trunk byte-for-byte at the same path. The provenance record explains the other paths.
+This guide uses **Google Code SVN r483** (2013-11-14 UTC), the latest original trunk snapshot we could verify. Its rebuilt command-line tool reports **xtal 1.1.0.0**. The source pin is `e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3`; 192 of the mirror’s 200 tracked files match the archived trunk byte for byte at the same paths. The provenance record explains the other paths. A source snapshot does not identify a game's Xtal version or rule out later work that was never archived.
 
-## Choose a starting point
-- **Learning the language:** read chapters 01–08 in order; try the short examples in 20. Start with a function returning three values to two variables: the second variable can hold a Values tail, not just the second element (05).
-- **Embedding or implementing:** trace result adjustment (05), dispatch (06 and 22), suspension (08), loading (09), native calls (11) and bytecode (12 and 17). Reproduce a case with 14 before changing an implementation.
-- **Checking a claim or starting with an empty context:** consult the coverage matrix (15), contract or type (21/22), and a counterexample (19); follow its pinned sources and repeat the probe. Search 16 for exact registration spellings. A registration or a successful parse does not prove equivalent behavior.
+## Your first run and where to go next
+- **Start here if you're new.** In the [build instructions](14-verification.md), build the interpreter: it is the program that runs Xtal files. Then follow the [first program](01-orientation.md) and check that it prints `Hello, Xtal`. Continue with chapters 02–08, keeping the short recipes in [chapter 20](20-cookbook.md) at hand. When you reach [chapter 05](05-values.md), try receiving three results in two variables: the second variable can contain a `Values` tail instead of a single value.
+- **When you want to embed Xtal or implement a runner**, begin by observing an example, then follow how values are adjusted (05), how a method is chosen (06 and 22), what can suspend (08), how files load (09), how calls cross into C++ (11), and how compiled instructions run (12 and 17). Reproduce the example with chapter 14 before changing an implementation.
+- **To check a claim,** find its coverage in chapter 15, look up the type or contract in 21 or 22, and try a relevant counterexample from 19. A *probe* is a small runnable check with a stated result. Use its pinned sources to see why the result matters. Chapter 16 tells you how names are registered. Registration, or a script parsing without error, is not evidence that two implementations behave the same.
 
 ## What actually ran
 
-A stock-source Linux x86-64 build using GCC 14.2.0 passed **37/37** main probes (including four expected diagnostics) and **7/7** precision probes. A separately compiled C++ embedding example printed **42** and **9**. The classic author harness read 27 files: the retained first run reported **142 pass / 3 fail** and process exit 0. A second series of ten reported 143/2 six times and 142/3 four times. Two Thread cases failed consistently in this configuration; eval.set_local_var was intermittent, cause unknown. Do not read exit 0 as proof of success.
+We built the unmodified source on Linux x86-64 with GCC 14.2.0. That build matched the expected results for **37/37** main probes, including four intentional errors, and **7/7** precision probes. The separate C++ embedding example printed **42** and **9**. The author's test runner read 27 files and initially reported **142 passed and 3 failed**, even though it returned exit code 0. Of ten further runs, six reported 143/2 and four 142/3. Two Thread cases always failed in that sample. The result of `eval.set_local_var` varied, and its cause is unknown. For this runner, read the report rather than relying on the exit code alone.
 
-The status of each behavior matters: a recorded input/output is **observed in this build**; a pinned registration or code path is **source-supported**; behavior without either is **not established**. The Qt GUI, Windows toolchain, enabled threads, older releases and arbitrary hosts were not validated here. An API row is a path into the source, not a proof of every argument and edge case.
+Use each kind of evidence for what it can establish. **Run** means we recorded an input and its output on this build. **Source** means a registration or execution path can be located in the pinned code. **Unverified** means neither establishes the claimed result. The Qt GUI, Windows toolchain, enabled threads, older releases and arbitrary hosts were not validated here. A row in an API index points to implementation code; it is not a guarantee for every argument or corner case.
 
 ## Chapters
 

@@ -2,7 +2,7 @@
 
 **English** · [日本語](ja/16-bindings.md) · [繁體中文](zh-TW/16-bindings.md)
 
-Line index for the r483 central binding file, including native registration macros, Xparam annotations and identifiable Xtal definitions within Xemb. Names and arguments use source spelling; avoid mistaking C++ pointers for script parameters. For usage see chapters 6–11. **An indexed line is not necessarily a public callable in the default binary.**
+A binding lets Xtal scripts see a type, value or method supplied by the runtime. This index leads you to the line in r483 where a binding, `Xparam` annotation, or recognizable `Xemb` definition appears. The table spells names and types as they appear in source, so a C++ pointer in it is not automatically a script argument. For practical use, start with chapters 6–11. An indexed line is not necessarily callable in the default build.
 
 |Notation|Interpretation|
 |---|---|
@@ -13,7 +13,7 @@ Line index for the r483 central binding file, including native registration macr
 |Xdef_fun / var / const / Xdef|Function, property, constant or other member. Xparam annotates a preceding argument/default; it is not a new method.|
 |Embedded definition|Constructed in Xtal. A line-based index cannot enumerate all aliases, loops and conditional/dynamic registrations.|
 
-Grouped by the central source blocks, not a preprocessed whole-program tree. Inheritance, dynamic names, other source files and lazy initialization may add behavior. The direct-reflection capture from a newly started CLI is evidence of that particular enumeration, not an exhaustive set. [reflection.tsv](evidence/reflection.tsv)
+The groups follow blocks in the central binding source. They do not come from running the entire program through the C++ preprocessor. Other files, inheritance, dynamic names and initialization performed on demand can add behavior. The linked reflection capture shows what a newly started CLI enumerated on one run, not every possible public member. [reflection.tsv](evidence/reflection.tsv)
 
 ## ChRangeIter
 

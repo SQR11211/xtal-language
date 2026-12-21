@@ -2,22 +2,22 @@
 
 [English](../09-io-module.md) · [日本語](../ja/09-io-module.md) · **繁體中文**
 
-### 四個入口不能混為一談
-1. `compile(source,source_name)` 或 `compile_file(path)` 產生 Code；此時尚未代表檔案主體已執行。之後明確 `code()` 或 C++ `code->call()`。
-2. `load(filename)` 編譯檔案並執行。CLI 發現腳本參數後走這條路。應區分「找不到檔案」、「檔案有語法錯」、「主體執行失敗」。
-3. `require_source(name)` 有 hook 清單，可從 mapping 或函式求 Code；沒有結果再走檔案。`require(name)` 取得 Code 後呼叫，不能只因名字像其他語言就假定它永遠快取相同物件。實作中寫出 name.xtalc 的暫存名稱，實際呼叫 open 使用的是 name；切勿只看副檔名推測嘗試順序。[src/xtal/xtal_environment.cpp:988–1051](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_environment.cpp#L988-L1051)
-4. `lib::name` 先查真正成員，再由 AutoLoader 依 load_path_list 載入，如得到非 undefined 值就記在成員上。可用 `lib.append_load_path(".")` 指定目錄；probe 29 使用獨立 `wikimodule.xtal` 返回 [34]，連取兩次是同一物件。probe 20 直接註冊整數成員，不需檔案。失敗時是否保留錯誤取決於路徑，不能當成永久負快取。[src/xtal/xtal_lib.cpp:9–64](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_lib.cpp#L9-L64)
+### 只編譯還是馬上跑？四種入口
+1. 已經有原始碼字串時，呼叫 `compile(source,source_name)`；手上是檔案時，用 `compile_file(path)`。兩者都傳回存放編譯結果的 `Code` 物件，不會執行檔案本體。接著呼叫 Xtal 的 `code()` 或 C++ 的 `code->call()` 才會開始執行。
+2. `load(filename)` 會編譯檔案並立刻執行。命令列工具讀完腳本引數後也是走這條路徑。載入失敗時，先分辨是找不到檔案、語法無法讀取，還是開始執行後才出錯。
+3. `require_source(name)` 開檔前會先查掛鉤，也就是能提供 `Code` 的映射表或函式。`require(name)` 則執行查到的 Code。不要因為其他語言的 `require` 會永久快取同一個物件，就假定 Xtal 也一樣。C++ 原始碼雖然暫時組出了 `name.xtalc`，但真正送給開檔函式的是 `name`；要知道它找哪個檔案，請看呼叫時傳入的值。 [src/xtal/xtal_environment.cpp:988–1051](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_environment.cpp#L988-L1051)
+4. `lib::name` 先查既有成員。沒找到時，AutoLoader 才逐一查搜尋路徑，並可把不是 `undefined` 的結果保留為成員。`lib.append_load_path(".")` 會新增要搜尋的目錄。探針 29 的 `wikimodule.xtal` 傳回 `[34]`，查兩次得到同一個物件。探針 20 則不必讀檔，就能註冊一個整數。找不到時的行為取決於查找路徑，不能假定每一次失敗都會被快取。 [src/xtal/xtal_lib.cpp:9–64](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_lib.cpp#L9-L64)
 
 ### 檔案內、執行環境與對外名稱
-`filelocal` 是目前檔案頂層；`builtin` 提供 println、類別等；`lib` 是可查找與註冊函式庫的物件。`global` 另有覆寫已存在成員的行為。以後綴副檔名猜 import 機制往往失敗：先釐清當下的工作目錄、是否有 append_load_path、是否回傳值，以及名稱在呼叫前是否已註冊。probe 29 故意在其 probes 資料夾當 cwd，讓結果可重跑。
+`filelocal` 指這個檔案的最上層作用域。`builtin` 提供 `println` 等內建名稱，`lib` 則是查找與註冊成員的物件。`global` 有另外的覆寫規則。匯入的結果和預期不同時，先看目前工作目錄、載入路徑、回傳值與先前的註冊紀錄，不要只靠副檔名猜。探針 29 刻意在 `probes/` 當作工作目錄時執行。
 
 ### Stream 與格式
-`MemoryStream()` 在記憶體讀寫；`StringStream(s)` 包字串；`FileStream(path,mode)` 仰賴宿主的 filesystem；另外有標準輸入輸出與壓縮包裝類別。`tell/seek` 處理位置，`get_s/get_s_all` 與位元讀取口徑不同。probe 24 寫 u8、seek(0)、讀回 23；probe 30 寫 `put_u16be(0x1234)` 從頭逐 byte 讀得 18、52，證明此例實際序列是 12 34（十六進位）。不要用宿主 CPU 端序猜所有 API；名稱帶 le/be 是有意區別。[src/xtal/xtal_bind.cpp:610–730](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_bind.cpp#L610-L730)
+串流讓你按照順序讀寫資料。`MemoryStream` 讀寫記憶體，`StringStream` 包住字串，而 `FileStream(path,mode)` 要靠宿主提供檔案系統。標準串流與壓縮包裝也各有不同類別。`tell` 查目前位置，`seek` 移動位置；`get_s` 和 `get_s_all` 讀的是字串，不是用數字表示的位元組。探針 24 寫入一個 `u8`、退回開頭，再讀到 `23`。探針 30 以 `put_u16be(0x1234)` 寫入後，依序讀到 `18` 和 `52`（十六進位的 `12`、`34`）。CPU 採用什麼順序不重要，這裡用 `le` 或 `be` 明確指定。 [src/xtal/xtal_bind.cpp:610–730](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_bind.cpp#L610-L730)
 
-字串的 length 與 data_size 有獨立方法；跨編碼或多位元字元切片時分清「字符、底層儲存單位、位元組」。GCC CLI 提供 UTF-8、SJIS、EUC 選擇。`%f` 可依名字格式化；`%t` 與 Text／文字對照表是另外一層。轉換失敗時先核對選用的字元庫，不要先改語言規則。[gcc/xtal.cpp:16–46](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/gcc/xtal.cpp#L16-L46) [src/xtal/xtal_bind.cpp:150–183](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_bind.cpp#L150-L183) [src/xtal/xtal_bind.cpp:1249–1260](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_bind.cpp#L1249-L1260)
+`String.length` 和 `String.data_size` 回答的問題不同。使用多位元組編碼時，一個字元可能佔數個位元組，因此要分清楚字元數、儲存單位與位元組數。GCC 的命令列工具可以選 UTF-8、SJIS 和 EUC。`%f` 建立格式化工具，而 `%t`、`Text` 與翻譯映射是另一層功能。要修改剖析或字串規則前，先確認宿主選了哪套字元服務。 [gcc/xtal.cpp:16–46](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/gcc/xtal.cpp#L16-L46) · [src/xtal/xtal_bind.cpp:150–183](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_bind.cpp#L150-L183) · [src/xtal/xtal_bind.cpp:1249–1260](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_bind.cpp#L1249-L1260)
 
 ### 持久化
-`ms.serialize(a); ms.seek(0); b:ms.deserialize;` 讀回的是 Xtal 序列化資料。probe 31 的 a 是自指陣列，b[2]===b 為真，第二元素仍為 8；上游另有 Values 與跨類實例測項。它不是 JSON，也不等於能在不同 r/CPU/改過的宿主間通用。格式自身版本常數獨立於語言版本。通用協定請寫明位元序、編碼、版本和可保存的型別；以可信本地輸入驗證，本書不建議把序列化任意物件當面對外界的交換格式。[test/test_serialize.xtal](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/test/test_serialize.xtal) [src/xtal/xtal_serializer.cpp:7–33](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_serializer.cpp#L7-L33) [doc/usedoc.cpp:461–480](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L461-L480)
+序列化是把值寫進串流，之後能從資料重建。可以試 `ms.serialize(a); ms.seek(0); b:ms.deserialize;`。探針 31 的 `a` 含有指向自己的參照，讀回來後 `b[2]===b` 仍成立，`b[1]` 也仍是 `8`。作者也分別測了 `Values` 和繼承的執行個體。這不是 JSON，也不能據此認定不同版本、CPU 或宿主都能互讀。序列化格式有自己的版本。要跨環境交換資料，先約定允許的型別、版本、編碼與位元組順序；本書測的是可信的本機資料，不是任意來源的物件串流。 [test/test_serialize.xtal](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/test/test_serialize.xtal) · [src/xtal/xtal_serializer.cpp:7–33](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_serializer.cpp#L7-L33) · [doc/usedoc.cpp:461–480](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L461-L480)
 
 
 [回到首頁](README.md)

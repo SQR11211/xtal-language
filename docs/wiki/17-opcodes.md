@@ -2,7 +2,7 @@
 
 **English** · [日本語](ja/17-opcodes.md) · [繁體中文](zh-TW/17-opcodes.md)
 
-NUMBER is the opcode. The fields are the declared operand types and names. The definition macro suffix is the field count, not a byte length. Follow the source and dispatch links for offsets, layout and execution. This is not a cross-version bytecode compatibility contract.
+An *opcode* is the number the VM uses to choose an instruction. Operands are the extra pieces of information that instruction reads, such as a destination or a constant number. Here `NUMBER` is the opcode, and the operand column preserves the declared types and names. The number at the end of the definition macro counts operand fields; it does not tell you the instruction’s byte length. Follow the Definition and VM links to see layout and behavior for this source pin. The table does not promise that bytecode works across versions.
 
 |Number|Instruction|Operands (type name)|Definition|VM|
 |---:|---|---|---|---|
@@ -93,6 +93,6 @@ NUMBER is the opcode. The fields are the declared operand types and names. The d
 |84|InstMAX|none|[L1102](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_inst.h#L1102)|[L2014](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_vmachine.cpp#L2014)|
 
 
-The last numbered declaration, InstMAX (84), is a limit/sentinel; do not count it as an ordinary program instruction.
+`InstMAX` has the last declaration number, `84`. It marks the limit rather than representing an ordinary instruction that a script uses. Keep it in the index, but do not count it as another normal operation.
 
 [Contents](README.md)

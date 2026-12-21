@@ -2,11 +2,11 @@
 
 **English** · [日本語](ja/18-upstream.md) · [繁體中文](zh-TW/18-upstream.md)
 
-Use the creator’s test or document topic as an entry point; an empty file is not a passing test.
+Use this index when you want to go beyond a short example and read what the author wrote. The first table lists test scripts; the second leads to the Japanese documentation. A file that is empty or does not declare a test is not a successful case.
 
 ## The 27 upstream test files
 
-The runner announces a file then prints each case name after do. When a case prints its own output, its ok may appear later. Listed markers are syntactically identifiable uncommented name#Test declarations, not individual assertions. See the captured run for actual execution. [upstream.log](evidence/upstream.log)
+The runner prints the file name before it starts the cases, then writes `do` and a case name. If the case itself prints something, `ok` can appear later in the output. This index lists uncommented `name#Test` declarations that can be recognized from source. It does not count each assertion or guarantee that every declaration ran. Check the recorded log to see what actually executed. [upstream.log](evidence/upstream.log)
 
 |Source|Declared markers|Entered run_file in recorded run|Reported failures|
 |---|---|---|---|
@@ -40,7 +40,7 @@ The runner announces a file then prints each case name after do. When a case pri
 
 ## Original documentation topics
 
-Titles below deliberately retain the original Japanese spelling and identifiers for search. Original examples can predate r483; compare each with code/tests.
+The table keeps the Japanese titles and identifiers exactly as written, so you can find them in the author’s Doxygen source. Some examples may describe a version before r483. Check the matching implementation and tests before using them as current rules.
 
 ### Language syntax and tutorial
 

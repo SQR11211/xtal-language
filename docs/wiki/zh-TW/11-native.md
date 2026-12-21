@@ -3,24 +3,37 @@
 [English](../11-native.md) · [日本語](../ja/11-native.md) · **繁體中文**
 
 ### 實跑的最小宿主
-附 [wiki_meter.cpp](../native/wiki_meter.cpp) 與 [interop.xtal](../native/interop.xtal)，不是只摘巨集名字。WikiMeter 由 C++ 持有 n 和 add；Xtal 腳本做三件事：用 40 建實例、呼叫 add(2)、把屬性改成 9 再讀回。輸出必須只有 **42** 與 **9** 各一行，stderr 空白，程序狀態 0。這個測項驗證 C++→VM 初始化、建構與 Xtal→C++ 方法／資料成員兩個方向；沒有替其他宿主的物件生命週期背書。
+嵌入 Xtal，就是讓自己的應用程式啟動 Xtal 執行環境，並選擇要把哪些 C++ 功能交給腳本。這個範例公開 `WikiMeter` 型別，裡面有儲存數字的 `n` 和 `add` 方法。Xtal 腳本以 `40` 建立物件，加上 `2`，把 `n` 改為 `9` 再讀回。預期標準輸出依序是獨立兩行的 `42` 和 `9`，標準錯誤為空，結束碼是 0。這檢查了 C++ 端啟動與建立物件，也測了 Xtal 端的呼叫和屬性存取，不代表其他宿主的物件擁有權或生命週期已驗證。 [wiki_meter.cpp](../native/wiki_meter.cpp) · [interop.xtal](../native/interop.xtal)
 
-在原始碼副本的根目錄建出靜態函式庫後（先按第 14 章），設定 W 為此 Wiki 目錄的**絕對路徑**：
+請依[第 14 章](14-verification.md)建置靜態函式庫，停留在專案最上層。`W` 指向三語共用的 Wiki 目錄，而不是個別語言的子目錄。照第 14 章把來源與文件一起取出的話，`W="$PWD/docs/wiki"` 就會指到正確位置。下方指令把範例和剛建好的函式庫連結起來。
 ```sh
 g++ -O2 -fno-rtti -fno-exceptions -DNDEBUG -DXTAL_USE_PTHREAD_TLS \
   -I src/xtal "$W/native/wiki_meter.cpp" lib/libxtal.a -lpthread -o /tmp/wiki-meter
 /tmp/wiki-meter "$W/native/interop.xtal"
 ```
 
+
+
+這是範例宿主實際執行的腳本。依序建立物件、加值、設定屬性，再把它讀出來。
+
+```xtal
+m:lib::WikiMeter(40);
+println(m.add(2));
+m.n=9;
+println(m.n);
+```
+
+請由範例宿主執行，而不是交給沒有註冊 `WikiMeter` 的普通命令列工具。
+
 ### 宿主的責任清單
-1. **設定**：本例建立 C stdio、POSIX filesystem 與 UTF8ChCodeLib，把指標交給 Setting，再 initialize。這些服務至少活到 uninitialize。原作者 Windows 範例用不同實作，切換平台不是只換類別名稱。[doc/usedoc.cpp:27–90](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L27-L90) [gcc/xtal.cpp:68–99](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/gcc/xtal.cpp#L68-L99)
-2. **暴露型別**：`XTAL_PREBIND(WikiMeter)` 中 `Xregister(Lib)` 指定名字所在空間，`Xdef_ctor1(int)` 指定建構契約；`XTAL_BIND(WikiMeter)` 中用 `Xdef_var(n)` 與 `Xdef_method(add)` 暴露欄位與方法。本例顯式要求 `cpp_class<WikiMeter>()`。C++ 類別存在不等於腳本 `lib::WikiMeter` 必然存在。[doc/usedoc.cpp:350–401](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L350-L401) [gcc/test.cpp:15–65](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/gcc/test.cpp#L15-L65)
-3. **呼叫、取得與型別**：`AnyPtr` 保存語言值；`call` 呼叫手上值、`send` 對特定物件送方法、`send2` 帶次鍵、`member` 取成員。`Xid` 使用 interned name；`to_i/to_s` 是轉換而非物件識別；`ptr_cast<T>` 應檢查結果，不要因顯示字串「像 T」就當型別相容。[doc/usedoc.cpp:144–202](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L144-L202) [doc/usedoc.cpp:227–298](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L227-L298)
-4. **錯誤與釋放**：`XTAL_CATCH_EXCEPT(e)` 是檢查 VM 設置的例外，不是 C++ 原生 try/catch 的直接翻譯。本例顯式將它轉成非零 exit，這與上游一般 CLI 故意不同。先離開持有 AnyPtr／CodePtr 的區域，再 uninitialize；不要讓 host 引用在環境解構後存活。
-5. **多值／參照**：需要多個結果的 binder 應檢查呼叫端所需數目和何處讀取，不要把腳本的 Values 尾巴擅自變 vector。C++ 端可能用 SmartPtr、xnew、指定管理策略；不是所有原始指標都可交給 Xtal 釋放，邊界須定義誰擁有誰。[doc/usedoc.cpp:203–225](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L203-L225) [gcc/test.cpp:30–52](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/gcc/test.cpp#L30-L52)
+1. **提供宿主服務。** 此範例用 C stdio、POSIX 檔案系統與 `UTF8ChCodeLib` 物件提供輸入輸出、檔案存取和字元編碼服務，將它們的指標放到 `Setting` 後再初始化。這些物件要一直保留到 `uninitialize`。Windows 範例用的是不同的服務實作，不只是換類別名稱。 [doc/usedoc.cpp:27–90](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L27-L90) · [gcc/xtal.cpp:68–99](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/gcc/xtal.cpp#L68-L99)
+2. **註冊 C++ 型別，讓腳本找得到。** 在 `XTAL_PREBIND(WikiMeter)` 中，`Xregister(Lib)` 選擇命名空間，`Xdef_ctor1(int)` 公開需要一個整數的建構函式。在 `XTAL_BIND(WikiMeter)` 中，`Xdef_var(n)` 公開屬性，`Xdef_method(add)` 公開方法。範例也明確呼叫了 `cpp_class<WikiMeter>()`。只在 C++ 寫好類別，腳本還不會看到 `lib::WikiMeter`。 [doc/usedoc.cpp:350–401](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L350-L401) · [gcc/test.cpp:15–65](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/gcc/test.cpp#L15-L65)
+3. **先分辨要呼叫還是取值。** `AnyPtr` 能保留一個 Xtal 值。`call` 執行呼叫，`send` 對接收者送出訊息，`send2` 另帶次鍵，`member` 則取出成員本身。`Xid` 把名字轉成可重用的內部識別字。`to_i`、`to_s` 是轉換，不是查原本的型別；要查型別適不適用，請看 `ptr_cast<T>`，不要從顯示結果猜。 [doc/usedoc.cpp:144–202](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L144-L202) · [doc/usedoc.cpp:227–298](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L227-L298)
+4. **回報錯誤，再依序收尾。** `XTAL_CATCH_EXCEPT(e)` 檢查的是 VM 的例外，並不是照搬 C++ 的 `try`／`catch`。發現例外時，此範例會回傳表示失敗的結束碼，與一般命令列工具不同。`uninitialize` 前就要離開持有 `AnyPtr` 或 `CodePtr` 的作用域，宿主的參照才不會活得比環境還久。
+5. **決定要接幾個結果，以及由誰管理。** 函式回傳多個值時，核對呼叫端要接幾格，以及用什麼方式取出每個值。不要默默把 `Values` 的尾端當作 C++ vector。可用 `SmartPtr`、`xnew` 或自訂管理方式，但不是每個原始指標都能交給 Xtal 刪除；請先說清楚各物件由誰釋放。 [doc/usedoc.cpp:203–225](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/doc/usedoc.cpp#L203-L225) · [gcc/test.cpp:30–52](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/gcc/test.cpp#L30-L52)
 
 ### 本例刻意沒做的事
-未開 GUI、網路、音效或遊戲迴圈，不修改引擎，也沒有為失敗測項偷換巨集；這是最小的「原廠 Xtal 擴充可行」證據。若要新增綁定，建議三層檢驗：腳本能找到名字、能取得預期型別／值、失敗時回傳正確例外。單看 public C++ 符號只證明方法在 native 端存在。
+這個測試沒有開 GUI、連網、使用音訊或啟動遊戲迴圈，也沒有修改引擎或改建置開關掩蓋作者測試的失敗。它只證明能在原生 Xtal 新增並呼叫一種 C++ 型別。新增綁定時，要檢查腳本找不找得到名稱、值和型別是否正確，以及錯誤輸入時是否按預期失敗。C++ 符號存在，只能說明原生端有這個名稱。
 
 
 [回到首頁](README.md)
