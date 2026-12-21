@@ -2,7 +2,7 @@
 
 [English](../01-orientation.md) · **日本語** · [繁體中文](../zh-TW/01-orientation.md)
 
-Xtal は Tatsunori Ishibashi のスクリプト言語で、Crystal とは別の言語である。C++ のインタプリタはホストアプリケーションに組み込めるが、ここにある例を試すためにホストを用意したり、日本語の資料を読んだりする必要はない。まず下のプログラムを動かし、その後にクラスと反復まで読み進めよう。文法の学習より処理系の比較が目的なら、第 5 章の多値返却を起点に、Fiber、コンパイル済み命令を実行する仮想マシン（VM）、検証へ進める。ゲーム固有の API や移植版が、Xtal 自体の仕様を決めるわけではない。
+Xtal は Tatsunori Ishibashi のスクリプト言語で、Crystal とは別の言語である。C++ のインタプリタはホストアプリケーションに組み込めるが、ここにある例はホストを用意したり、作者の資料を先に読んだりしなくても試せる。まず下のプログラムを動かし、その後にクラスと反復まで読み進めよう。文法の学習より処理系の比較が目的なら、第 5 章の多値返却を起点に、Fiber、コンパイル済み命令を実行する仮想マシン（VM）、検証へ進める。ゲーム固有の API や移植版が、Xtal 自体の仕様を決めるわけではない。
 
 ### 「最新版」とは何か
 Google Code で確認できる最新の trunk は r483（2013-11-14）で、対応するミラーのソースを `e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3` に固定している。SVN リビジョンは対象ファイルを示す。版は定数 1、1、0、0 と、再ビルドした CLI が表示する `xtal 1.1.0.0` の両方で確認した。Git に取り込まれた日は、作者によるリリース日とは限らない。旧版 0.9.x の動作を扱う箇所には、その版を明記する。 [README.md:1–16](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/README.md#L1-L16) · [src/xtal/xtal_utility.h:15–21](https://github.com/SQR11211/xtal-language/blob/e26c24b4b2f10ff0a2b82a7c7774a7ee45d042a3/src/xtal/xtal_utility.h#L15-L21) · [Google Code 原プロジェクト](https://code.google.com/archive/p/xtal-language/)
